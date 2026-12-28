@@ -1,0 +1,30 @@
+:root{
+  --color-ink: #1E2843;
+  --color-ink-soft: #5A6785;
+  --color-paper: #F0F3F6;
+  --color-white: #FFFFFF;
+  --color-wisteria: #8D87D2;
+  --color-lavender: #C6C2E6;
+  --color-mist-blue: #AFC6DF;
+  --color-aqua: #C4E0E0;
+  --color-silver: #DADFE7;
+  --color-blush: #EBD5DC;
+  --color-shadow: #2B2F73;
+  --gradient-mist: linear-gradient(135deg,#9CB4EC,#B1A9E7 52%,#DCBEE3);
+  --gradient-dawn: linear-gradient(180deg,#C9D8EE,#DEDFF2 50%,#F1E6EE);
+  --gradient-dusk: linear-gradient(180deg,#A9AEE6,#CBBCE6 50%,#F1D4DF);
+  --gradient-night: linear-gradient(180deg,#141B3B,#27326A 50%,#5661A8);
+  --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-text: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+  --type-display: 500 56px/1.05;
+  --type-heading: 500 34px/1.12;
+  --type-subhead: 500 20px/1.35;
+  --type-body: 400 16px/1.6;
+  --type-small: 400 13px/1.45;
+  --radius-card: 32px;
+  --radius-panel: 24px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 34px 64px -38px rgba(43,47,115,.4), 0 2px 6px rgba(43,47,115,.06);
+  --shadow-panel: 0 14px 30px -22px rgba(43,47,115,.3), 0 1px 2px rgba(43,47,115,.05);
+}
