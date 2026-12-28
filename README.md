@@ -7,4 +7,4 @@ The marketing site for inkfoldmail, built from the brand kit (Mist edition).
 - `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main`.
   The live site is https://inkfoldmail.github.io/website/
 
-The site is set in Figtree (SIL Open Font License 1.1, see `site/assets/fonts`).
+The site is set in Inter (SIL Open Font License 1.1, see `site/assets/fonts`).
