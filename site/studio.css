@@ -31,7 +31,7 @@
 @media(prefers-reduced-motion:reduce){.stage>svg{animation:none}.picture [data-art]{transition:none}}
 .examples .example[data-choice=alegreya]{grid-column:auto;max-width:none}
 [data-font="phitradesign"] body{line-height:1.67}
-[data-font="phitradesign"] :is(p,summary,label,nav,.btn,.watch,.checkfoot,.cta,figcaption,.chips,.chosen,.sample-name,.tiny-scene small,[data-toggle-art],.scale,.sw,footer){-webkit-text-stroke:.018em currentColor;letter-spacing:.006em}
+[data-font="phitradesign"] :is(p,summary,nav,.btn,.watch,.cta,figcaption,.chips,.chosen,.sample-name,.tiny-scene small,[data-toggle-art],.scale,.sw,footer){-webkit-text-stroke:.018em currentColor;letter-spacing:.006em}
 [data-font="phitradesign"] :is(h1,h2,.mincho,.h,.lk .word,.brand){-webkit-text-stroke:.006em currentColor}
 [data-font="phitradesign"] :is(.steps button,.questions summary){line-height:1.5;letter-spacing:.006em}
 [data-font="phitradesign"] :is(.font-toggle,.sample-name,.foot span,.sw code){font-family:Phitradesign,cursive}

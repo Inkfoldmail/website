@@ -7,7 +7,7 @@
  if(!items.length)return;
  const A={};
  const pref=matchMedia('(prefers-reduced-motion: reduce)');
- const groups=['illustration','characters','walkthrough'];
+ const groups=['illustration','characters','walkthrough','privacy'];
  const running=Object.fromEntries(groups.map(k=>[k,!pref.matches]));
  const clock=Object.fromEntries(groups.map(k=>[k,0]));
  let ready=false,scheduled=false,last=0;
@@ -55,6 +55,13 @@
  pref.addEventListener('change',event=>{for(const key of groups)running[key]=!event.matches;update()});
  document.addEventListener('visibilitychange',schedule);
  document.addEventListener('stepchange',schedule);
+ // The hero pause button also controls the three adjacent privacy icons.
+ const hero=document.querySelector('.hero');
+ if(hero){
+  const sync=()=>{running.privacy=!hero.classList.contains('still');schedule()};
+  sync();
+  new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['class']});
+ }
  const sources=[...document.querySelectorAll('#art-library img')];
  Promise.all(sources.map(img=>img.decode().then(()=>A[img.dataset.source]=img))).then(()=>{
   ready=true;update();

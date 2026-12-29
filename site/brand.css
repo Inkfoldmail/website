@@ -62,3 +62,6 @@
 .adgrid figure .ad{width:100%}
 .adgrid figure{grid-template-columns:minmax(0,1fr)}
 .adgrid .ad.lb .letter{width:10%}
+
+.ad a.cta{text-decoration:none}
+.ad a.cta:hover{text-decoration:underline;text-underline-offset:.18em}

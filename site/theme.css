@@ -36,12 +36,11 @@ html[data-theme=night]{
 }
 [data-theme=night] .scene::after{right:43%}
 [data-theme=night] .parcel::before{background:#efd2af}
-/* Dim the pastel washes behind the privacy symbols without dimming their ink. */
-[data-theme=night] .promises .sketch > path[stroke="none"]{fill-opacity:.2}
+[data-theme=night] .paper-symbol{filter:drop-shadow(0 .32rem .38rem #04071e80)}
 [data-theme=night] :is(.intro p,.cover p,.chosen,.markhero p,.dots,.rules,.type .body,.who p,.voice p){color:var(--copy)}
 [data-theme=night] .closing{background:radial-gradient(ellipse at bottom,#513e67,transparent 73%),linear-gradient(115deg,#1b3056,#252b52)}
 [data-theme=night] :is(.steps>div,.questions details){border-color:var(--line)}
-[data-theme=night] :is(dialog,header nav.open,.white,.grad,.sw,.example,.year-tile){background:var(--card);color:var(--ink)}
+[data-theme=night] :is(header nav.open,.white,.grad,.sw,.example,.year-tile){background:var(--card);color:var(--ink)}
 [data-theme=night] .stage{background:radial-gradient(ellipse at top,#324371,#151e39)}
 [data-theme=night] .locks .white{background:#e7ecfa}
 [data-theme=night] .locks .white img{filter:none}
@@ -49,7 +48,7 @@ html[data-theme=night]{
 [data-theme=night] .mono.rev{background:#10152b;color:white}
 [data-theme=night] .example .sample-name{color:var(--ink)}
 [data-theme=night] :is(.btn,.ad .cta){background:#e3e8ff;color:#141b39;border-color:transparent}
-[data-theme=night] :is(header .btn,.btn.ghost,.motion,.playback,.dismiss,.theme-switch,.chips a,[data-toggle-art],#how [data-toggle-art],.year-control){
+[data-theme=night] :is(header .btn,.btn.ghost,.motion,.playback,.theme-switch,.chips a,[data-toggle-art],#how [data-toggle-art],.year-control){
  background:#1f2d50df;color:var(--ink);border:1px solid #9fadd462;box-shadow:none
 }
 [data-theme=night] .btn:hover{color:#131c3a;background:white}

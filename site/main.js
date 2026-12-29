@@ -17,21 +17,6 @@ document.addEventListener('keydown',event=>{
 document.querySelector('header').addEventListener('focusout',event=>{
   if(!event.currentTarget.contains(event.relatedTarget)) showMenu(false);
 });
-const modal = document.querySelector('dialog');
-document.querySelectorAll('[data-host]').forEach(button=>button.addEventListener('click',()=>{
-  modal.showModal();
-  modal.scrollTop=0;
-}));
-modal.querySelectorAll('.dismiss,.done').forEach(button=>button.addEventListener('click',()=>modal.close()));
-modal.addEventListener('click',event=>{
-  if(event.target!==modal)return;
-  const r=modal.getBoundingClientRect();
-  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close();
-});
-modal.addEventListener('change',()=>{
-  const n = modal.querySelectorAll('input:checked').length;
-  document.querySelector('#count').textContent=n+' of 3 ready';
-});
 const scenes=document.querySelectorAll('.picture [data-art]');
 const buttons=document.querySelectorAll('.steps button');
 const player=document.querySelector('.playback');

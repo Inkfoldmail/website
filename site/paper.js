@@ -107,6 +107,57 @@ function delivery(c,A,u,point,w){
  }
  envelope(c,A,x,y,w*(1-.35*u),.22*sin(turn*u+.6),6*u);c.restore();
 }
+// Privacy illustrations use the same six-second clock and paper stock as Ori.
+function foldedStar(c,x,y,r,phase){
+ const k=.76+.24*cos(phase);
+ c.save();c.translate(x,y);c.rotate(.18*sin(phase));c.scale(k*r,k*r);
+ const hues=['#fff3bd','#e3a04a','#ffd380','#ffedb5','#f2bb64','#fff7d3','#f7cf80','#ffdf8f'];
+ function edge(i){
+  const a=PI*i/4, radius=i%2?.32:1;
+  c.lineTo(sin(a)*radius,-cos(a)*radius);
+ }
+ for(let j=0;j<8;j++){
+  c.beginPath();c.moveTo(0,0);edge(j);edge(j+1);c.closePath();
+  c.fillStyle=hues[j];c.strokeStyle=hues[j];c.lineWidth=.012;c.fill();c.stroke();
+ }
+ c.restore();
+}
+function privacyIcon(c,A,name,t){
+ const p=cycle(t,6);
+ if(name==='padlock'){
+  const phase=t%6;
+  const lift=smooth((phase-1)/.65)*(1-smooth((phase-1.74)/.23));
+  const click=sin(PI*clamp((phase-1.89)/.27));
+  c.translate(313,310+8*sin(p)+15*click);
+  c.rotate(.026*sin(p*2));
+  c.scale(1.22,1.22);
+  // The shackle moves down behind the two paper shoulders.
+  c.drawImage(A.padlock,0,0,344,161,-172,-191-29*lift,344,161);
+  if(lift>0)c.drawImage(A.padlock,0,154,344,6,-172,-37-29*lift,344,7+29*lift);
+  c.drawImage(A.padlock,0,161,344,235,-172,-30,344,235);
+  const gleam=pow(max(0,cos(p-2.37)),12);
+  star(c,117,-4,35*gleam,gleam);
+  star(c,82,22,15*gleam,gleam);
+ }else if(name==='cottage'){
+  const u=clamp(((t+.65)%6)/2.8);
+  if(u>0&&u<1){
+   c.save();c.globalAlpha=smooth(u*5);
+   envelope(c,A,11+295*u,201-167*sin(PI*u)+72*u,151-34*u,-.39+.69*u,t);
+   c.restore();
+  }
+  c.drawImage(A.kura,39,4,590,627);
+  const light=smooth((t-1.41)/.6)*(1-smooth((t-3.3)/1.45));
+  glow(c,310,253,127,.22+.78*light);
+  oval(c,310,253,29,29,'rgba(255,222,133,'+(.65*light)+')');
+  for(let j=0;j<2;j++)foldedStar(c,459+62*j,132+65*j,(38-13*j)*light,2*p+j);
+ }else{
+  c.save();c.translate(294,315+16*sin(p));c.rotate(-.08+.106*sin(p));
+  c.drawImage(A.crescent,-226,-232,452,465);c.restore();
+  foldedStar(c,426,186+10*cos(p),86,2*p);
+  foldedStar(c,529,271+10*sin(p),44,2*p+2.7);
+  foldedStar(c,373,301+7*cos(p),28,3*p+1.8);
+ }
+}
 function character(c,A,name,t){
  const p=cycle(t,3);
  if(name==='ori'){
@@ -156,7 +207,9 @@ function lake(c,A,name,t){
 function render(c,A,name,t,w,h){
  const scene=['night','morning','day','dusk'].includes(name);
  c.save();c.clearRect(0,0,w,h);c.scale(w/(scene?766:627),h/(scene?510:627));
- if(scene)lake(c,A,name,t);else character(c,A,name,t);
+ if(scene)lake(c,A,name,t);
+ else if(['padlock','cottage','crescent'].includes(name))privacyIcon(c,A,name,t);
+ else character(c,A,name,t);
  c.restore();
 }
 return {ori,render,star,glow,ripple,oval,bird,envelope};

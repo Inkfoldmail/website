@@ -16,4 +16,4 @@ Use the moon or sun at the top to switch themes. The Type section in the brand b
 - `site/paper.js` draws Ori and the original characters. The flight animation uses `site/flight.css` and `site/flight.js`.
 - Font credits and license notes are in `site/fonts/`. The default is Phitradesign Handwritten Thin.
 
-The site is a marketing front end. The hosting checklist does not provision a mail server.
+The GitHub links open the [mail server repository](https://github.com/Inkfoldmail/inkfoldmail). The pause button in the hero also controls the animated lock, house and moon in the privacy section.
