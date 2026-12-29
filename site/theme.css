@@ -36,6 +36,8 @@ html[data-theme=night]{
 }
 [data-theme=night] .scene::after{right:43%}
 [data-theme=night] .parcel::before{background:#efd2af}
+/* Dim the pastel washes behind the privacy symbols without dimming their ink. */
+[data-theme=night] .promises .sketch > path[stroke="none"]{fill-opacity:.2}
 [data-theme=night] :is(.intro p,.cover p,.chosen,.markhero p,.dots,.rules,.type .body,.who p,.voice p){color:var(--copy)}
 [data-theme=night] .closing{background:radial-gradient(ellipse at bottom,#513e67,transparent 73%),linear-gradient(115deg,#1b3056,#252b52)}
 [data-theme=night] :is(.steps>div,.questions details){border-color:var(--line)}
