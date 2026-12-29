@@ -1,0 +1,49 @@
+.far-wing{clip-path:polygon(65.1635% 41.9391%,67.0237% 27.9594%,76.7756% 2.9312%,77.1702% 24.5772%,76.0992% 26.4938%,72.1533% 39.2334%,68.7711% 44.9831%,66.4600% 44.0812%);transform-origin:65.1635% 41.9391%}
+.crane-body{clip-path:polygon(50.3946% 37.0913%,55.6370% 30.2142%,57.4408% 30.1015%,65.2198% 41.7136%,69.5603% 35.6257%,74.1263% 41.6009%,75.1973% 50.8455%,86.0203% 57.9481%,75.9865% 55.2424%,71.7587% 57.3844%,69.0530% 54.5660%,64.8816% 54.6787%,57.1026% 34.0474%,55.0169% 34.4983%);transform-origin:50.3946% 37.0913%}
+.near-wing{clip-path:polygon(65.3890% 53.8895%,65.8399% 49.3799%,70.5186% 37.4295%,75.8174% 26.4938%,81.1725% 19.5039%,86.4713% 13.1905%,95.6032% 3.8331%,91.0936% 15.6708%,87.5986% 26.8320%,85.0620% 35.8512%,75.0282% 51.4092%,69.8985% 48.0271%);transform-origin:65.3890% 53.8895%}
+.scene{background:url(lake.webp) center/100% 100% no-repeat;aspect-ratio:2/1;pointer-events:none;container-type:inline-size}
+.flight,.flight i,.parcel{position:absolute;inset:0;display:block}
+.flight{transform-origin:67% 49%;animation:glide 10.8s ease-in-out infinite}
+.flight i{background:url(dawn.webp) center/100% 100% no-repeat}
+.flight .far-wing{animation:unfold-far 5.4s ease-in-out -.16s infinite}
+.flight .near-wing{animation:unfold-near 5.4s ease-in-out infinite}
+.parcel{transform-origin:51.24% 36.4%;animation:pendulum 5.4s ease-in-out -.8s infinite}
+.parcel::before{content:"";position:absolute;top:36.4%;left:51.24%;height:17.9%;width:max(.8px,.092cqw);background:#c2aeb3;box-shadow:1px 0 0 #fff9}
+.parcel svg{position:absolute;top:52.15%;left:45.44%;width:11.6%;height:auto;filter:drop-shadow(0 .27cqw .28cqw #56427830)}
+.scene::after{position:absolute;content:"";width:9%;height:8%;bottom:1%;right:6.6%;background:repeating-linear-gradient(175deg,transparent 5%,#fff8 7%,transparent 10%);mask-image:radial-gradient(ellipse,#000,transparent 66%);animation:glints 3.6s ease-in-out alternate infinite}
+@keyframes unfold-near{
+  0%,100%{transform:rotate3d(1,-.105,0,-4deg)}
+  48%{transform:rotate3d(1,-.105,0,-41deg)}
+}
+@keyframes unfold-far{
+  0%,100%{transform:rotate3d(1,-.38,0,4deg)}
+  48%{transform:rotate3d(1,-.38,0,38deg)}
+}
+@keyframes glide{
+  0%,100%{transform:translate(.65%,1.75%) rotate(.55deg)}
+  25%{transform:translate(-.8%,-1%) rotate(-.7deg)}
+  50%{transform:translate(-1.18%,1.35%) rotate(.25deg)}
+  75%{transform:translate(.48%,-.9%) rotate(-.55deg)}
+}
+@keyframes pendulum{0%,100%{transform:rotate(4.8deg)}50%{transform:rotate(-5deg)}}
+@keyframes glints{from{opacity:.1;transform:translateX(-8%)}to{opacity:.9;transform:translateX(7%)}}
+.motion{position:absolute;bottom:clamp(1rem,2.2vw,2rem);right:clamp(1rem,3.4vw,4rem);width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;background:#ffffff73;border:1px solid #ffffffa0;backdrop-filter:blur(12px)}
+.motion:hover{background:#ffffffe0}
+.motion svg{width:1.25rem;height:1.25rem}
+.motion .resume,.still .motion .pause{display:none}
+.still .motion .resume{display:block}
+.still .scene *,.still .scene::after,.rest .scene *,.rest .scene::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ .scene:not(.motion-on .scene) .flight,.scene:not(.motion-on .scene) .flight i,.scene:not(.motion-on .scene) .parcel{animation:none!important}
+ .motion-on .scene .flight{animation:glide 10.8s ease-in-out infinite!important}
+ .motion-on .scene .near-wing{animation:unfold-near 5.4s ease-in-out infinite!important}
+ .motion-on .scene .far-wing{animation:unfold-far 5.4s ease-in-out -.16s infinite!important}
+ .motion-on .scene .parcel{animation:pendulum 5.4s ease-in-out -.8s infinite!important}
+ .still .scene *{animation-play-state:paused!important}
+}
+@media(min-width:826px) and (max-width:1030px){
+ .hero .parcel svg{width:9.8%;left:46.34%}
+ .hero .actions{gap:1rem;font-size:.925rem}
+ .hero .actions .btn{padding-inline:1.05em}
+ .hero .actions .btn .icon{display:none}
+}

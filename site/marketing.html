@@ -1,0 +1,179 @@
+<!doctype html><html lang="en" data-font="phitradesign"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>inkfoldmail marketing</title><style>
+
+
+
+
+:root{--ink:#1E2843;--soft:#5A6785;--paper:#F0F3F6;--bg:#E9EDF3;--card:#F6F8FB;--lav:#C6C2E6;--mist:#AFC6DF;--aqua:#C4E0E0;--silver:#DADFE7;--blush:#EBD5DC;--wist:#8D87D2;
+--g-mist:linear-gradient(135deg,#9CB4EC,#B1A9E7 52%,#DCBEE3);--sh:43,47,115;
+--sh-card:0 1px 0 rgba(255,255,255,.9) inset,0 34px 64px -38px rgba(var(--sh),.4),0 2px 6px rgba(var(--sh),.06);
+--sh-white:0 1px 2px rgba(var(--sh),.05),0 14px 30px -22px rgba(var(--sh),.3)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}
+svg{display:block;max-width:100%;height:auto}
+.mincho{font-family:var(--display);font-weight:500;letter-spacing:-.01em}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.anim.off *{animation-play-state:paused!important}
+.page{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) clamp(16px,3vw,40px) 72px}
+.card{background:var(--card);border-radius:32px;box-shadow:var(--sh-card)}
+.white{background:#fff;border-radius:24px;box-shadow:var(--sh-white)}
+.lk{display:inline-flex;align-items:center;gap:.55em;text-decoration:none}
+.lk .lk-i{width:2.3em;height:2.3em;flex:none;filter:drop-shadow(0 .25em .35em rgba(var(--sh),.22))}
+.lk .wm{height:1.42em;width:auto;max-width:none}
+.btn{display:inline-flex;align-items:center;font:inherit;font-size:15px;font-weight:500;color:#fff;background:var(--ink);border:0;border-radius:12px;padding:11px 20px;cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 16px -10px var(--ink)}
+.btn:hover{background:#2A3660}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(30,40,67,.14),0 6px 14px -10px rgba(var(--sh),.5)}.btn.ghost:hover{background:#F6F8FB}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--wist);outline-offset:3px;border-radius:8px}
+/* cover */
+.cover{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:1280/560;min-height:420px;box-shadow:var(--sh-card);background:#C9D8EE}
+.cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .tall{display:none}
+.cover-in{position:absolute;inset:0;padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start}
+.cover .lk{font-size:clamp(15px,1.5vw,20px)}
+.cover h1{font-size:clamp(34px,5.4vw,76px);line-height:1.04;max-width:9.5em;margin-top:clamp(18px,3.4vw,48px);text-wrap:balance}
+.cover p{color:#3D476A;font-size:clamp(15px,1.35vw,19px);max-width:27em;margin-top:clamp(10px,1.4vw,18px)}
+.chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.chips a{font-size:14px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 6px 14px -10px rgba(var(--sh),.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chips a:hover{background:#fff}
+/* sections */
+.sec{margin-top:clamp(44px,6vw,84px);scroll-margin-top:20px}
+.sec>h2{font-size:clamp(28px,3.2vw,42px);line-height:1.1;margin:0 6px}
+.sec>.lead{color:var(--soft);margin:8px 6px 22px;max-width:40em}
+.sub{font-size:18px;font-weight:500;margin:26px 6px 12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.markhero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(20px,3.4vw,48px)}
+.stage{border-radius:26px;background:radial-gradient(120% 90% at 30% 10%,#FFFFFF 0%,#EEF1F9 55%,#E2E6F4 100%);padding:clamp(22px,4.4vw,58px);cursor:pointer}
+.stage svg{width:100%;filter:drop-shadow(0 34px 34px rgba(var(--sh),.26)) drop-shadow(0 4px 6px rgba(var(--sh),.14))}
+.markhero h3{font-size:clamp(24px,2.6vw,34px);line-height:1.12}
+.markhero p{color:#4C5673;margin-top:12px;max-width:30em}
+.dots{margin-top:16px;display:grid;gap:8px;color:#4C5673;font-size:15px;max-width:32em}
+.dots li{padding-left:20px;position:relative}.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.markhero .btn{margin-top:22px}
+.locks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:clamp(14px,1.8vw,24px);margin-top:clamp(14px,1.8vw,24px)}
+.locks .white{display:grid;place-items:center;padding:clamp(18px,3vw,44px)}.locks svg{width:100%}.locks .v svg{max-width:300px}
+.tile{padding:clamp(16px,2.2vw,28px);display:grid;grid-template-columns:minmax(84px,140px) minmax(0,1fr);gap:clamp(12px,2vw,22px);align-items:center}
+.tile svg{width:100%;filter:drop-shadow(0 14px 16px rgba(var(--sh),.22))}
+.tile.night{background:#141A33;color:#E6EAF7}.tile.night p{color:#A9B2D2}.tile.night svg{filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.tile h4,.mono h4{font-size:17px;font-weight:500}.tile p,.mono p{font-size:14px;color:var(--soft);margin-top:4px}
+.mono{padding:clamp(16px,2.2vw,28px);display:grid;grid-template-columns:minmax(84px,160px) minmax(0,1fr);gap:clamp(12px,2vw,26px);align-items:center}
+.mono.rev{background:var(--ink);color:#fff}.mono.rev p{color:#B7C0DD}
+.sizes{display:flex;align-items:flex-end;justify-content:space-evenly;gap:clamp(12px,2.4vw,36px);padding:clamp(18px,2.4vw,30px);flex-wrap:wrap}
+.sizes figure{display:grid;gap:10px;justify-items:center}.sizes svg{filter:drop-shadow(0 4px 6px rgba(var(--sh),.2))}
+.sizes figcaption{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sizes .rule{align-self:stretch;width:1px;background:rgba(30,40,67,.12)}
+.rules{padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;font-size:15px;color:#4C5673}
+.rules b{color:var(--ink);font-weight:500}
+/* colour */
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.sw{font:inherit;text-align:left;color:inherit;background:#fff;border:0;border-radius:22px;padding:10px 10px 14px;cursor:pointer;box-shadow:var(--sh-white);display:grid;align-content:start;width:100%}
+.sw i{display:block;aspect-ratio:5/4;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(30,40,67,.06)}
+.sw b{display:block;margin:10px 6px 0;font-size:15px;font-weight:500}
+.sw code{display:block;margin:0 6px;font:inherit;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sw span{display:block;margin:6px 6px 0;font-size:13px;line-height:1.4;color:var(--soft)}
+.sw:hover{transform:translateY(-2px)}.sw{transition:transform .15s ease}
+.grad{border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh-white)}
+.grad i{display:block;height:120px}.grad div{padding:12px 16px 14px}.grad b{font-weight:500}.grad span{display:block;font-size:13px;color:var(--soft)}
+.note{margin:16px 6px 0;font-size:14.5px;color:var(--soft);max-width:52em}
+/* type */
+.type{padding:clamp(20px,3vw,40px)}
+.type .aa{font-size:clamp(72px,9vw,128px);line-height:1}
+.type h4{font-size:15px;font-weight:500;color:var(--soft);margin-top:10px}
+.type .sample{margin-top:18px;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+.type .body{margin-top:18px;color:#4C5673;max-width:30em}
+.scale{padding:6px clamp(18px,2.4vw,30px)}
+.scale div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(30,40,67,.08)}
+.scale div:first-child{border-top:0}.scale small{color:var(--soft);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scale span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* illustration, characters, patterns */
+.ill{padding:12px 12px 18px}.ill svg{width:100%;border-radius:18px}
+.ill h4{font-size:19px;font-weight:500;margin:14px 8px 0}.ill p{font-size:14.5px;color:var(--soft);margin:4px 8px 0;max-width:34em}
+.who{padding:18px 18px 22px;text-align:center}.who svg{width:min(200px,100%);margin:0 auto}
+.who h4{font-size:24px;margin-top:14px}.who em{font-style:normal;font-size:14px;color:var(--soft);display:block}.who p{font-size:14.5px;color:#4C5673;margin-top:8px}
+.pt{padding:12px 12px 16px}.pt svg{width:100%;aspect-ratio:2/1;border-radius:16px}
+.pt h4{font-size:17px;font-weight:500;margin:12px 8px 0}.pt p{font-size:14px;color:var(--soft);margin:2px 8px 0}
+/* ads */
+.ad{position:relative;overflow:hidden;border-radius:18px;container-type:inline-size;background:#C9D8EE;color:var(--ink);box-shadow:var(--sh-white)}
+.ad .bg{position:absolute;inset:0}.ad .bg svg{width:100%;height:100%}
+.ad.sq{aspect-ratio:1}.ad.st{aspect-ratio:9/16;color:#fff;background:#1B2347}.ad.ls{aspect-ratio:1200/628}.ad.rc{aspect-ratio:300/250}.ad.lb{aspect-ratio:728/90;background:var(--g-mist)}
+.ad .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;align-items:flex-start}
+.ad .lk{font-size:4cqw}
+.ad .h{font-size:9.6cqw;line-height:1.06;margin-top:5cqw;max-width:9em;text-wrap:balance}
+.ad .s{font-size:3.6cqw;line-height:1.45;margin-top:2.6cqw;max-width:15em;color:#3D476A}
+.ad .cta{margin-top:auto;font-size:3.4cqw;font-weight:500;background:var(--ink);color:#fff;border-radius:999px;padding:2.1cqw 4.6cqw;box-shadow:0 1.6cqw 3cqw -1.6cqw rgba(var(--sh),.8)}
+.ad.st .in{padding:9cqw}.ad.st .lk{font-size:5.4cqw}.ad.st .h{font-size:12.6cqw;margin-top:11cqw;max-width:7em}.ad.st .s{font-size:5cqw;color:#C9D0F2;max-width:15em;margin-top:4cqw}
+.ad.st .cta{background:#fff;color:var(--ink);font-size:4.6cqw;padding:3cqw 6.4cqw}
+.ad.ls .in{padding:5.4cqw;justify-content:center}.ad.ls .lk{font-size:2.3cqw}.ad.ls .h{font-size:5.6cqw;margin-top:2.6cqw;max-width:8em}
+.ad.ls .s{font-size:2.05cqw;margin-top:1.4cqw;max-width:20em}.ad.ls .cta{margin-top:2.6cqw;font-size:1.9cqw;padding:1.2cqw 2.7cqw}
+.ad.rc .in{padding:6cqw}.ad.rc .lk{font-size:4.6cqw}.ad.rc .h{font-size:9.4cqw;margin-top:4cqw;max-width:8em}.ad.rc .cta{font-size:4cqw;padding:2.4cqw 5cqw}
+.ad.lb .in{flex-direction:row;align-items:center;padding:0 2.6cqw;gap:2.2cqw}.ad.lb .lk{font-size:1.8cqw}
+.ad.lb .h{font-size:2.6cqw;margin:0;max-width:none;white-space:nowrap}.ad.lb .cta{margin:0;font-size:1.75cqw;padding:1cqw 2.3cqw;white-space:nowrap}
+.ad.lb .avt{width:7.6cqw;margin-left:auto;flex:none}
+.adgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.5625fr) minmax(0,1fr);grid-template-areas:"sq st ls" "sq st rc" "lb lb lb";gap:clamp(14px,1.8vw,24px);align-items:start}
+.adgrid figure{display:grid;gap:8px}.adgrid figcaption{font-size:13px;color:var(--soft);padding:0 4px}
+.a-sq{grid-area:sq}.a-st{grid-area:st}.a-ls{grid-area:ls}.a-rc{grid-area:rc;max-width:62%}.a-lb{grid-area:lb}
+/* voice, files */
+.voice{padding:clamp(18px,2.4vw,30px)}.voice h4{font-size:20px}.voice p{font-size:14.5px;color:#4C5673;margin-top:6px}
+.say{padding:6px clamp(18px,2.4vw,30px)}
+.say div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;padding:16px 0;border-top:1px solid rgba(30,40,67,.08)}.say div:first-child{border-top:0}
+.say p{font-size:15.5px}.say p small{display:block;font-size:12.5px;color:var(--soft);margin-bottom:2px}.say p+p{color:var(--soft)}
+.files{padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;font-size:15px}
+.files code{font:inherit;font-weight:500}.files span{display:block;color:var(--soft);font-size:14px}
+.foot{margin-top:clamp(44px,6vw,84px);padding:0 6px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px}
+.foot .lk{font-size:15px;color:var(--ink)}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.markhero,.locks{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage{max-width:460px;width:100%;margin-inline:auto}.adgrid{grid-template-columns:minmax(0,1fr) minmax(0,.5625fr);grid-template-areas:"sq st" "ls ls" "rc rc" "lb lb"}.a-rc{max-width:340px}}
+@media (max-width:640px){.g2,.rules,.files,.say div{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cover{aspect-ratio:5/8;min-height:0}.cover .wide{display:none}.cover .tall{display:block}.chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}.chips a{white-space:nowrap}.scale div{grid-template-columns:84px minmax(0,1fr)}.scale small{display:none}
+.adgrid{grid-template-columns:1fr;grid-template-areas:"sq" "st" "ls" "rc" "lb"}.a-st{max-width:300px}}
+@media (max-width:420px){.g4{grid-template-columns:1fr}.tile,.mono{grid-template-columns:84px minmax(0,1fr)}}
+</style><link rel="icon" href="mark.svg"><link rel="stylesheet" href="flight.css"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="studio.css">
+<meta name="theme-color" content="#e7edfa"><script src="theme.js"></script><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="theme.css"></head><body class="marketing"><div class="page"><header class="galleryhead"><div class="font-picker"><button type="button" class="theme-switch" data-theme-switch aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+</button>
+<button type="button" class="font-toggle" aria-expanded="false" aria-controls="pairings" aria-label="Try fonts"><span aria-hidden="true">Aa</span> Fonts</button>
+<div id="pairings" role="group" aria-label="Type styles" hidden><button type="button" data-choice="phitradesign" data-font="phitradesign" aria-pressed="true"><span>Phitradesign</span> <small>Handwritten</small></button><button type="button" data-choice="alegreya" data-font="alegreya" aria-pressed="false"><span>Alegreya</span> <small>+ Figtree</small></button><button type="button" data-choice="caveat" data-font="caveat" aria-pressed="false"><span>Caveat</span> <small>+ Figtree</small></button><button type="button" data-choice="kalam" data-font="kalam" aria-pressed="false"><span>Kalam</span> <small>+ Figtree</small></button><button type="button" data-choice="manrope" data-font="manrope" aria-pressed="false"><span>Manrope</span> <small>+ Inter</small></button><button type="button" data-choice="lora" data-font="lora" aria-pressed="false"><span>Lora</span> <small>+ Source Sans 3</small></button><button type="button" data-choice="nunito" data-font="nunito" aria-pressed="false"><span>Nunito</span> <small>+ Nunito Sans</small></button><button type="button" data-choice="fraunces" data-font="fraunces" aria-pressed="false"><span>Fraunces</span> <small>+ Figtree</small></button></div></div><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><h1 class="mincho">A letter from <em>home.</em></h1><p>A year of letters from inkfoldmail</p></header><nav class="chips" aria-label="Gallery"><a href="#seasons">Seasons</a><a href="#avatars">Avatars</a><a href="#ads">Campaigns</a></nav><section class="sec year-gallery" id="seasons">
+<button class="year-control" type="button" disabled aria-controls="seasons-grid">Pause motion</button>
+<h2 class="mincho">Postcards from Ori</h2><p class="lead">Four square posts for a year of letters. Each one loops in six seconds.</p>
+<div class="year-grid " id="seasons-grid"><article class="year-tile"><canvas data-season="spring" width="900" height="600" role="img" aria-label="Ori sails beneath the cherry trees in a folded paper boat."></canvas><div class="year-copy" style="--tint:#fff3f6;--shade:#44304b"><h3>A little hello goes a long way.</h3><span class="lk"><img src="motion/still.svg" alt=""><span class="word">inkfoldmail</span></span></div></article>
+<article class="year-tile"><canvas data-season="summer" width="900" height="600" role="img" aria-label="A paper balloon carries Ori over a lake in the summer sun."></canvas><div class="year-copy" style="--tint:#edf9ff;--shade:#203c5f"><h3>Send a bit of sunshine.</h3><span class="lk"><img src="motion/still.svg" alt=""><span class="word">inkfoldmail</span></span></div></article>
+<article class="year-tile"><canvas data-season="autumn" width="900" height="600" role="img" aria-label="Ori arrives by the window as steam rises from a cup of tea."></canvas><div class="year-copy" style="--tint:#fff3df;--shade:#463246"><h3>A letter to linger over.</h3><span class="lk"><img src="motion/still.svg" alt=""><span class="word">inkfoldmail</span></span></div></article>
+<article class="year-tile"><canvas data-season="winter" width="900" height="600" role="img" aria-label="Tsuru brings Ori home over the snowy rooftops."></canvas><div class="year-copy" style="--tint:#222f59;--shade:#222f59"><h3>Home before the snow.</h3><span class="lk"><img src="motion/still.svg" alt=""><span class="word">inkfoldmail</span></span></div></article>
+</div></section><section class="sec year-gallery" id="avatars">
+<button class="year-control" type="button" disabled aria-controls="avatars-grid">Pause motion</button>
+<h2 class="mincho">Paper friends</h2><p class="lead">Choose a face for your inbox. Save the current pose as a PNG or take the whole six-second loop as an animated WebP.</p>
+<div class="year-grid faces" id="avatars-grid"><article class="year-tile face">
+<canvas data-season="mochi" width="448" height="448" role="img" aria-label="A paper rabbit with a cherry blossom"></canvas>
+<h3>Mochi</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Mochi as PNG">PNG</button><a href="season/loops/mochi.webp" download="inkfoldmail-mochi.webp" aria-label="Save Mochi as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="pip" width="448" height="448" role="img" aria-label="A blue paper chick in the sun"></canvas>
+<h3>Pip</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Pip as PNG">PNG</button><a href="season/loops/pip.webp" download="inkfoldmail-pip.webp" aria-label="Save Pip as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="maple" width="448" height="448" role="img" aria-label="An orange paper fox playing with a leaf"></canvas>
+<h3>Maple</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Maple as PNG">PNG</button><a href="season/loops/maple.webp" download="inkfoldmail-maple.webp" aria-label="Save Maple as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="luna" width="448" height="448" role="img" aria-label="A lavender paper owl under the stars"></canvas>
+<h3>Luna</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Luna as PNG">PNG</button><a href="season/loops/luna.webp" download="inkfoldmail-luna.webp" aria-label="Save Luna as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="ori-spring" width="448" height="448" role="img" aria-label="Ori with a cherry blossom"></canvas>
+<h3>Ori in bloom</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Ori in bloom as PNG">PNG</button><a href="season/loops/ori-spring.webp" download="inkfoldmail-ori-spring.webp" aria-label="Save Ori in bloom as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="ori-summer" width="448" height="448" role="img" aria-label="Ori with a folded blue boat"></canvas>
+<h3>Ori at sea</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Ori at sea as PNG">PNG</button><a href="season/loops/ori-summer.webp" download="inkfoldmail-ori-summer.webp" aria-label="Save Ori at sea as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="ori-autumn" width="448" height="448" role="img" aria-label="Ori with a maple leaf"></canvas>
+<h3>Ori in amber</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Ori in amber as PNG">PNG</button><a href="season/loops/ori-autumn.webp" download="inkfoldmail-ori-autumn.webp" aria-label="Save Ori in amber as animated WebP">Animated</a></div></article><article class="year-tile face">
+<canvas data-season="ori-winter" width="448" height="448" role="img" aria-label="Ori with a crescent moon and stars"></canvas>
+<h3>Ori by moonlight</h3>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Ori by moonlight as PNG">PNG</button><a href="season/loops/ori-winter.webp" download="inkfoldmail-ori-winter.webp" aria-label="Save Ori by moonlight as animated WebP">Animated</a></div></article></div></section><section class="sec" id="ads"><h2 class="mincho">The original campaign</h2><p class="lead">Ori carries the same promise across five sizes, from a phone screen to a banner.</p>
+<div class="adgrid"><figure class="a-sq"><div class="ad sq"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Mail that only<br>you can open.</p><p class="s">Private email for your household.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">Host your own</span></div></div><figcaption>Square · 1080 × 1080</figcaption></figure><figure class="a-st"><div class="ad st"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Sleep well.</p><p class="s">No ads. No tracking. Just your letters, sealed with your key.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how it works</span></div></div><figcaption>Story · 1080 × 1920</figcaption></figure><figure class="a-ls"><div class="ad ls"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Sealed before<br>it’s stored.</p><p class="s">Every letter is sealed with your key as soon as it arrives.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">Host your own</span></div></div><figcaption>Landscape · 1200 × 628</figcaption></figure><figure class="a-rc"><div class="ad rc"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Your mail lives<br>at your place.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how</span></div></div><figcaption>Rectangle · 300 × 250</figcaption></figure><figure class="a-lb"><div class="ad lb"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Private mail you host yourself.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how</span></div></div><figcaption>Leaderboard · 728 × 90</figcaption></figure></div></section><footer class="foot"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><span>Mist edition · Textured paper</span></footer></div><script>(function(){
+document.querySelectorAll('[data-replay]').forEach(function(b){b.addEventListener('click',function(){var st=document.querySelector(b.getAttribute('data-replay'));if(!st)return;var s=st.querySelector('svg'),c=s.cloneNode(true);s.parentNode.replaceChild(c,s);});});
+document.querySelectorAll('.stage').forEach(function(st){function go(){var s=st.querySelector('svg'),c=s.cloneNode(true);s.parentNode.replaceChild(c,s);}st.addEventListener('click',go);st.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+document.querySelectorAll('[data-hex]').forEach(function(b){b.addEventListener('click',function(){var c=b.querySelector('code'),h=b.getAttribute('data-hex');function done(){c.textContent='Copied';setTimeout(function(){c.textContent=h;},1200);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(h).then(done,done);}else{done();}});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'160px'});document.querySelectorAll('.anim').forEach(function(el){io.observe(el);});}
+})();</script><script src="flight.js"></script><script src="type.js"></script>
+<script src="paper.js"></script><div id="season-library" hidden><img data-source="mochi" src="season/mochi.webp" alt=""><img data-source="pip" src="season/pip.webp" alt=""><img data-source="maple" src="season/maple.webp" alt=""><img data-source="luna" src="season/luna.webp" alt=""><img data-source="spring" src="season/spring.webp" alt=""><img data-source="summer" src="season/summer.webp" alt=""><img data-source="autumn" src="season/autumn.webp" alt=""><img data-source="winter" src="season/winter.webp" alt=""><img data-source="boat" src="season/boat.webp" alt=""><img data-source="balloon" src="season/balloon.webp" alt=""><img data-source="leaf" src="season/leaf.webp" alt=""><img data-source="sakura" src="season/sakura.webp" alt=""><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="tsuru" src="art/tsuru.webp" alt=""></div><script src="season.js"></script><script src="gallery.js"></script></body></html>

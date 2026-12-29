@@ -1,0 +1,38 @@
+.year-gallery .lead{clear:both}
+.year-control{float:right;font:inherit;cursor:pointer;background:#ffffffbd;border:1px solid #a5b1ca;padding:.5rem 1rem;color:inherit;border-radius:3rem;margin:.25rem 0 .75rem 1rem}
+.year-control:hover{background:white}
+.year-grid{display:grid;gap:clamp(.9rem,2vw,1.65rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+.year-tile{min-width:0;padding:0;margin:0;overflow:hidden;background:#fff;border-radius:clamp(1rem,2vw,1.65rem);box-shadow:var(--sh-white);container-type:inline-size}
+.year-tile canvas{width:100%;height:auto;display:block}
+.year-info{padding:1.2rem 1.45rem 1.45rem}
+.year-info h3,.face h3{font:var(--weight) 1.35rem/1.45 var(--display);margin:0}
+.year-info p{margin:.42rem 0 0;color:var(--soft);font:inherit}
+.year-copy{aspect-ratio:3;background:var(--tint);color:#222c48;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4.7cqw}
+.year-copy h3{font:var(--weight) 5.1cqw/1.3 var(--display);letter-spacing:0;margin:0}
+.year-copy .lk{font-size:2.34cqw;color:inherit;gap:.82em}
+.year-copy .lk img{width:3.05em;height:auto}
+.year-tile:last-child .year-copy{background:#222f59;color:#fffaf7}
+[data-theme=night] .year-copy{background:var(--shade);color:#fffaf7}
+.faces{grid-template-columns:repeat(4,minmax(0,1fr))}
+.face{text-align:center;padding:clamp(.9rem,2vw,1.55rem) .65rem 1.15rem}
+.face canvas{border-radius:50%;width:80%;margin:0 auto 1rem}
+.face h3{font-size:clamp(1.06rem,2vw,1.32rem)}
+.saves{display:flex;justify-content:center;gap:.25rem .9rem;flex-wrap:wrap;padding-top:.3rem}
+.saves :is(a,button){cursor:pointer;color:var(--soft);padding:.23rem 0;border:0;background:none;font:inherit;font-size:.93rem;text-decoration:underline;text-underline-offset:.24rem;text-decoration-thickness:1px}
+.saves :is(a,button):hover{color:var(--ink)}
+[data-font=phitradesign] :is(.year-gallery,.theme-switch){-webkit-text-stroke:.015em}
+.marketing .year-gallery,.marketing #ads{max-width:62rem;margin-inline:auto}
+.marketing .galleryhead{padding-top:3.4rem}
+.marketing #ads>h2,.marketing #ads>.lead{display:block}
+.marketing .chips{justify-content:center;flex-wrap:wrap}
+.chips a{flex-shrink:0}
+@media(max-width:1050px){.chips{justify-content:flex-start;overflow:auto;flex-wrap:nowrap;padding-bottom:.7rem}}
+@media(max-width:900px){.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .year-grid:not(.faces){grid-template-columns:minmax(0,1fr)}
+ .year-control{float:none;margin:0 0 1rem;font-size:.95rem}
+ .face{display:flex;flex-direction:column;align-items:center}
+ .face canvas{width:91%}.saves{margin-top:auto}
+ .marketing .chips{gap:.4rem}.marketing .chips a{padding:.48rem .63rem}
+}
+.night-title{font-size:1.7rem;margin:2.2rem 6px .25rem}
