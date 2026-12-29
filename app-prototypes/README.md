@@ -1,34 +1,48 @@
-# Inkfoldmail app prototypes
+# Inkfoldmail client prototypes
 
-One interactive email client with six browser layouts. Try Mail, Calendar, Contacts and Ask Ori with sample data. No account or build step is required.
+Explore a self-hosted mailbox from six browser layouts. This is a design prototype with sample data. **Use the demo identity and codes only.** The client never sends a password, verifies a server or delivers to an external address.
 
-![Web inbox in light mode](screenshots/screens/web/web-light-inbox.jpg)
+![Inkfoldmail sign-in](screenshots/screens/web/web-light-login.jpg)
 
-## Try the prototype
+## Open the client
 
-Download or clone the repository, keep this folder together and open [index.html](index.html) in a browser. Choose a platform in the top bar or under **Settings → Platform**. On phones, open the navigation drawer to switch themes. The interface adapts to the available width.
+Clone or download this repository, keep the folder together and open [index.html](index.html) in a browser. No build step is needed. Use **Explore the sample inbox** for immediate access. Use Settings → Platform to switch layouts and Settings → Night mode to change themes.
 
-Open [screenshots/index.html](screenshots/index.html) locally to compare themes, enlarge a capture or download individual images. GitHub shows the source for HTML files. The image links below work directly on GitHub.
+To try onboarding, sign in as `jamie.rivera` with the prefilled sample password. Enter `246810` on the second screen. To register, choose **Create account**, use a new mailbox name, enter invitation `INKFOLD` and verify with `135790`. The recovery example uses `884422`. **Change** on the first screen opens the server configuration.
 
-| Layout | Light example | Dark example | All captures |
+## Try these flows
+
+- **Find with Ori**. Use the sparkle icon beside Search mail. Try “Trip plans from Hana”, “Unread work emails today” or “Which messages have attachments?” Open any match or summarize the top results.
+- **Multiple mailboxes**. Use the arrow beside Inbox. Start in Personal and send a letter to `studio@example.com`, then switch to Studio. Try rules, signatures, a scheduled send or local body encryption.
+- **Security**. Open the pill under a sender to inspect the sample transport and authentication details. Settings → Account & security includes two-step verification, sessions, app passwords, server settings and sign-out.
+- **Calendar and contacts**. Respond to the invitation in “Launch timeline”. Schedule a repeating meeting, select a guest and send a sample invite. Import contacts from CSV or export a copy.
+- **Device handoff**. Serve this folder on localhost or HTTPS and open it in two tabs. Enable sharing on both under Devices & sync. Send a snapshot, then confirm the replacement in the other tab. Use sample data only. This replaces the receiving tab’s demo state.
+
+## Screenshot gallery
+
+Open [screenshots/index.html](screenshots/index.html) locally for theme comparison, enlargement and individual downloads. The links below open actual Chromium captures on GitHub.
+
+| Layout | Light | Dark | All images |
 | --- | --- | --- | --- |
-| Web | [Inbox](screenshots/screens/web/web-light-inbox.jpg) | [Inbox](screenshots/screens/web/web-dark-inbox.jpg) | [98 images](screenshots/screens/web) |
-| iOS | [Open message](screenshots/screens/ios/ios-light-letter.jpg) | [Open message](screenshots/screens/ios/ios-dark-letter.jpg) | [102 images](screenshots/screens/ios) |
-| Android | [Agenda](screenshots/screens/android/android-light-calendar.jpg) | [Agenda](screenshots/screens/android/android-dark-calendar.jpg) | [102 images](screenshots/screens/android) |
-| macOS | [Contacts](screenshots/screens/macos/macos-light-contacts.jpg) | [Contacts](screenshots/screens/macos/macos-dark-contacts.jpg) | [98 images](screenshots/screens/macos) |
-| Windows | [Month view](screenshots/screens/windows/windows-light-month.jpg) | [Month view](screenshots/screens/windows/windows-dark-month.jpg) | [98 images](screenshots/screens/windows) |
-| Linux | [Compose](screenshots/screens/linux/linux-light-compose.jpg) | [Compose](screenshots/screens/linux/linux-dark-compose.jpg) | [98 images](screenshots/screens/linux) |
+| Web | [Ori search](screenshots/screens/web/web-light-ori-results.jpg) | [Ori search](screenshots/screens/web/web-dark-ori-results.jpg) | [180 images](screenshots/screens/web) |
+| iOS | [Registration](screenshots/screens/ios/ios-light-registration.jpg) | [Registration](screenshots/screens/ios/ios-dark-registration.jpg) | [184 images](screenshots/screens/ios) |
+| Android | [Security details](screenshots/screens/android/android-light-mail-security.jpg) | [Security details](screenshots/screens/android/android-dark-mail-security.jpg) | [184 images](screenshots/screens/android) |
+| macOS | [Repeating event](screenshots/screens/macos/macos-light-recurrence.jpg) | [Repeating event](screenshots/screens/macos/macos-dark-recurrence.jpg) | [180 images](screenshots/screens/macos) |
+| Windows | [Server setup](screenshots/screens/windows/windows-light-protocols.jpg) | [Server setup](screenshots/screens/windows/windows-dark-protocols.jpg) | [180 images](screenshots/screens/windows) |
+| Linux | [Sealed letter](screenshots/screens/linux/linux-light-sealed.jpg) | [Sealed letter](screenshots/screens/linux/linux-dark-sealed.jpg) | [180 images](screenshots/screens/linux) |
 
-## Three ways to explore
+## Start on a specific screen
 
-1. Open **A weekend in Kyoto**. Ask Ori for a summary, draft a reply or use the meeting suggestion to create a calendar event.
-2. Send a sample reply to watch the letter fold into Ori and leave with Tsuru. Use **Undo send** to return to the draft. In the inbox, use **Check mail** to receive a sample message.
-3. Select a paper friend in Settings. Visit an empty folder or open a quiet day in the mobile calendar to see the illustrations.
+Use a query such as `index.html?platform=ios&theme=dark&start=register`. With no query, the prototype opens sign-in. Use `?demo=1` to open the workspace directly.
 
-For a specific starting point, append a query to the local file name, such as `index.html?platform=ios&theme=dark&view=calendar`. Available platforms are `web`, `ios`, `android`, `macos`, `windows` and `linux`. Views are `mail`, `calendar` and `contacts`. The optional `moment` parameter accepts `compose`, `send`, `receive`, `thinking`, `quiet` and `free`.
+| Parameter | Supported values |
+| --- | --- |
+| `start` | `login`, `register`, `setup`, `recover` |
+| `platform` | `web`, `ios`, `android`, `macos`, `windows`, `linux` |
+| `view` | `mail`, `calendar`, `contacts` |
+| `theme` | `light`, `dark` |
+| `moment` | `find`, `compose`, `send`, `receive`, `thinking`, `quiet`, `free` |
 
-## Scope
+The [feature review](FEATURES.md) explains what runs locally and what needs a server. Run `python tests/smoke.py` with Python Playwright and Chromium installed to exercise the core flows in all six layouts and both themes. The test intercepts local resources in an offline browser.
 
-See the [feature review](FEATURES.md) for working interactions, simulations and gaps. The gallery contains 596 Chromium screenshots in light and dark mode. It documents browser layouts, including mobile agenda and desktop week and month views. Native builds and device tests are outside this prototype.
-
-The marketing website and its GitHub Pages deployment use the separate [site directory](../site/). This folder is independent of that deployment.
+GitHub Pages publishes the separate [marketing website](../site/). This folder contains only the app demo, its local assets, tests and screenshots.
