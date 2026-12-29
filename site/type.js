@@ -1,13 +1,7 @@
 (()=>{
  const root=document.documentElement;
  const choices=[...document.querySelectorAll('[data-choice]')];
- const menu=document.getElementById('pairings');
- const toggle=document.querySelector('.font-toggle');
- const storageKey='inkfoldmail-type-v5';
- function showMenu(show){
-   menu.hidden=!show;
-   toggle.setAttribute('aria-expanded',String(show));
- }
+ const storageKey='inkfoldmail-book-type';
  function apply(key,save){
    const chosen=choices.find(button=>button.dataset.choice===key);
    if(!chosen)return;
@@ -28,14 +22,6 @@
  }
  for(const option of choices)option.addEventListener('click',()=>{
    apply(option.dataset.choice,true);
-   if(menu.contains(option)){showMenu(false);toggle.focus({preventScroll:true})}
- });
- toggle.addEventListener('click',()=>showMenu(menu.hidden));
- document.addEventListener('click',event=>{
-   if(!toggle.parentNode.contains(event.target))showMenu(false);
- });
- document.addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&!menu.hidden){showMenu(false);toggle.focus({preventScroll:true})}
  });
  window.addEventListener('storage',event=>{if(event.key===storageKey)apply(event.newValue,false)});
  let initial='phitradesign';

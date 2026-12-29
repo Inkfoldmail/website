@@ -31,10 +31,10 @@
 @media(prefers-reduced-motion:reduce){.stage>svg{animation:none}.picture [data-art]{transition:none}}
 .examples .example[data-choice=alegreya]{grid-column:auto;max-width:none}
 [data-font="phitradesign"] body{line-height:1.67}
-[data-font="phitradesign"] :is(p,summary,label,nav,.btn,.watch,.checkfoot,.cta,figcaption,.chips,.font-toggle,.chosen,.sample-name,.tiny-scene small,[data-toggle-art],.scale,.sw,footer){-webkit-text-stroke:.018em currentColor;letter-spacing:.006em}
+[data-font="phitradesign"] :is(p,summary,label,nav,.btn,.watch,.checkfoot,.cta,figcaption,.chips,.chosen,.sample-name,.tiny-scene small,[data-toggle-art],.scale,.sw,footer){-webkit-text-stroke:.018em currentColor;letter-spacing:.006em}
 [data-font="phitradesign"] :is(h1,h2,.mincho,.h,.lk .word,.brand){-webkit-text-stroke:.006em currentColor}
 [data-font="phitradesign"] :is(.steps button,.questions summary){line-height:1.5;letter-spacing:.006em}
-[data-font="phitradesign"] :is(.font-toggle,.sample-name,.font-toggle span,.foot span,.sw code){font-family:Phitradesign,cursive}
+[data-font="phitradesign"] :is(.font-toggle,.sample-name,.foot span,.sw code){font-family:Phitradesign,cursive}
 [data-font="phitradesign"] .intro p{font-size:clamp(1.05rem,1.39vw,1.28rem);max-width:22em;letter-spacing:.008em;line-height:1.62;margin-top:clamp(1.15rem,1.9vw,1.95rem)}
 [data-font="phitradesign"] .actions{font-size:clamp(1rem,1.12vw,1.15rem)}
 [data-font="phitradesign"] .btn,[data-font="phitradesign"] .watch{line-height:1.36}

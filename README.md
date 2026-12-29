@@ -1,6 +1,6 @@
 # inkfoldmail
 
-A static website and brand kit for private email at home. The three pages share a day and night theme, the same handwritten type options and animated paper illustrations.
+A static website and brand kit for private email at home. The three pages share a day and night theme, handwritten type and animated paper illustrations.
 
 - [Website](https://inkfoldmail.github.io/website/)
 - [Brand book](https://inkfoldmail.github.io/website/brand.html)
@@ -8,7 +8,7 @@ A static website and brand kit for private email at home. The three pages share 
 
 Open `site/index.html`, `site/brand.html` or `site/marketing.html` directly. No build or network dependency is required. GitHub Pages publishes the `site/` directory on each push to `main`.
 
-Use the moon or sun beside Fonts to switch themes. Each page follows your device until you choose a theme. Append `?theme=night` or `?theme=day` to preview one without changing your preference.
+Use the moon or sun at the top to switch themes. The Type section in the brand book lets you compare eight type options. Each page follows your device until you choose a theme. Append `?theme=night` or `?theme=day` to preview one without changing your preference.
 
 ## Assets
 

@@ -42,14 +42,12 @@
   <header class="wrap">
    <a class="brand" href="#top"><img src="mark.svg" width="46" height="46" alt="">inkfoldmail</a>
    <nav aria-label="Main" id="navigation"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
-   <button class="btn small" data-host>Host your own</button>
+   <div class="header-tools"><button type="button" class="theme-switch" data-theme-switch aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+</button><button class="btn small" data-host>Host your own</button></div>
    <button aria-expanded="false" aria-controls="navigation" aria-label="Menu" class="menu"><span></span><span></span></button>
   </header>
-  <div class="font-picker"><button type="button" class="theme-switch" data-theme-switch aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
-</button>
-<button type="button" class="font-toggle" aria-expanded="false" aria-controls="pairings" aria-label="Try fonts"><span aria-hidden="true">Aa</span> Fonts</button>
-<div id="pairings" role="group" aria-label="Type styles" hidden><button type="button" data-choice="phitradesign" data-font="phitradesign" aria-pressed="true"><span>Phitradesign</span> <small>Handwritten</small></button><button type="button" data-choice="alegreya" data-font="alegreya" aria-pressed="false"><span>Alegreya</span> <small>+ Figtree</small></button><button type="button" data-choice="caveat" data-font="caveat" aria-pressed="false"><span>Caveat</span> <small>+ Figtree</small></button><button type="button" data-choice="kalam" data-font="kalam" aria-pressed="false"><span>Kalam</span> <small>+ Figtree</small></button><button type="button" data-choice="manrope" data-font="manrope" aria-pressed="false"><span>Manrope</span> <small>+ Inter</small></button><button type="button" data-choice="lora" data-font="lora" aria-pressed="false"><span>Lora</span> <small>+ Source Sans 3</small></button><button type="button" data-choice="nunito" data-font="nunito" aria-pressed="false"><span>Nunito</span> <small>+ Nunito Sans</small></button><button type="button" data-choice="fraunces" data-font="fraunces" aria-pressed="false"><span>Fraunces</span> <small>+ Figtree</small></button></div></div>
+
   <div class="intro wrap">
    <h1 id="headline">Mail that only<br>you can open.</h1>
    <p>Private email for your household, sealed on arrival and kept on your own server at home.</p>
@@ -126,6 +124,6 @@
 </dialog>
 <script src="main.js"></script>
 <script src="flight.js"></script>
-<script src="type.js"></script>
+
 <div id="art-library" hidden><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="day" src="motion/day.webp" alt=""><img data-source="night" src="motion/night.webp" alt=""><img data-source="dusk" src="motion/dusk.webp" alt=""></div><script src="paper.js"></script><script src="studio.js"></script></body>
 </html>
