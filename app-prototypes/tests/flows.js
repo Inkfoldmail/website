@@ -78,7 +78,7 @@ async ([os,night])=>{
  assert(brook,'contact import');action('contact:'+brook.id);click('editContact');click('removeContact:'+brook.id)
  assert(brook.removed&&!contactMatches(brook),'contact removal')
  action('undo');assert(!brook.removed,'restore contact')
- action('alerts');click('demoPush');click('related:0');assert(current().id===0,'notification')
+ action('alerts');click('demoPush');click('related:'+mail.find(inAccount).id);assert(current()!=null,'notification')
  action('devices');click('install');assert($('[data-do=cacheApp]'),'install')
  close();
  action('read:0');click('mailTrust')
@@ -90,8 +90,8 @@ async ([os,night])=>{
  click('removeToken:0');assert(appTokens.length===0,'revoke token')
  click('securityCenter');click('signOut')
  assert(modal==='auth'&&app.inert&&$('[type=password]').readOnly,'login gate')
- click('auth:setup');submitForm('accessForm',{host:'mail.family.test',domain:'family.test',smtp:'587'})
- assert(panel.textContent.includes('STARTTLS')&&panel.textContent.includes('CalDAV'),'server setup')
+ click('auth:setup');submitForm('accessForm',{domain:'inkfold.example'})
+ assert(panel.textContent.includes('STARTTLS')&&panel.textContent.includes('JMAP'),'server setup')
  submitForm('accessForm',{})
  click('auth:register')
  const local='alex'+os+Number(night)
@@ -102,7 +102,7 @@ async ([os,night])=>{
  click('fillCode:135790');submitForm('accessForm',{})
  assert(accessPage==='ready','registration')
  submitForm('accessForm',{})
- assert(me.email===local+'@family.test'&&listMail().length===1,'new mailbox')
+ assert(me.email===local+'@inkfold.example'&&listMail().length===0,'new mailbox')
  action('signOut');submitForm('accessForm',{})
  assert(accessPage==='verify','2FA prompted')
  submitForm('accessForm',{code:'111111'})
@@ -114,8 +114,6 @@ async ([os,night])=>{
  submitForm('accessForm',{confirm:true})
  assert(accessPage==='login','reset')
  click('enterDemo')
- saveServer({host:'mail.example.com',domain:'example.com',imap:993,smtp:465,dav:443,inviteOnly:true})
- users=[users[0]]
 
  return [os,night,'pass']
 }

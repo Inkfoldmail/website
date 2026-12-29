@@ -1,5 +1,7 @@
 # Inkfoldmail Admin
 
+> This folder preserves the earlier standalone prototype. [Open the current integrated admin console](https://inkfoldmail.github.io/website/app-prototypes/review.html?screen=overview) for the server walkthrough.
+
 An interactive, responsive prototype for the operator of a self-hosted email server. Open [index.html](index.html) in a browser with the adjacent `app-prototypes/assets/` and `app-prototypes/icons.js` in place. No build step or login is required. Use the moon or sun in the top bar to switch themes. The menu button opens navigation on smaller screens.
 
 **Use fictional data only.** The console starts as a sample server owner. Changes live in the current page and disappear on reload or **Settings → Reset demo**. There is no server authentication, persistent storage, DNS lookup, mail delivery or backend integration. Backups, service status, policies and session changes are simulations. Never publish the sample DNS values.

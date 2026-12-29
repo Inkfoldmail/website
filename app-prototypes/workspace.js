@@ -94,7 +94,7 @@ function addresses(str){return str.toLowerCase().split(',').map(s=>s.trim()).fil
 async function sealMessage(form){
  if(!globalThis.crypto?.subtle)return toast('Encryption needs a secure browser context.')
  const msg=Object.fromEntries(new FormData(form)),sender=accounts.find(a=>a.id===msg.sender)
- const unique=[...new Set([sender.email,...addresses([msg.to,msg.cc,msg.bcc].join(','))])]
+ const unique=[...new Set([sender.email,...addresses([msg.to,msg.cc,msg.bcc].join(',')),...resolved([msg.to,msg.cc,msg.bcc].join(',')).map(Hub.address)])]
  if(unique.length>12)return toast('Use up to 11 demo recipients for encryption.')
  const state=composeData,button=form.querySelector('[type=submit]')
  button.disabled=true;button.textContent='Sealing…'
@@ -143,11 +143,11 @@ function ruleEditor(id){
  const r=rules.find(r=>r.id===+id)||{active:true}
  show(r.id?'Edit rule':'New mail rule',`<form id="ruleForm" data-id="${r.id||''}">${field('Rule name','name',r.name,'text','required maxlength=60 placeholder="Travel plans"')}${select('Match','by',[['from','Sender contains'],['subject','Subject contains'],['body','Message contains']],r.by)}${field('Contains','match',r.match,'text','required placeholder="hana" maxlength=100')}${select('Then','effect',[['star','Star it'],['read','Mark as read'],['archive','Archive it'],['trash','Move to trash'],...labels.map((t,i)=>['L'+i,'Label · '+t])],r.effect)}${flag('active','Enable for incoming mail',r.active)}${flag('existing','Also apply to this inbox now')}<div class="foot">${r.id?btn('deleteRule:'+r.id,'Delete','danger'):''}${submit('Save rule')}</div></form>`)
 }
-function applyRules(m,list=rules){
+function applyRules(m,list=rules,book=people){
  if(m.box!=='Inbox')return
  for(const r of list){
   if(!r.active||r.account!=='all'&&r.account!==m.account)continue
-  const p=person(m.who),value=r.by==='from'?p.name+' '+p.email:m[r.by]
+  const p=book.find(p=>p.id===m.who),value=r.by==='from'?p.name+' '+p.email:m[r.by]
   if(!value?.toLowerCase().includes(r.match.toLowerCase()))continue
   if(r.effect==='star')m.star=true
   if(r.effect==='read')m.unread=false
@@ -173,7 +173,7 @@ function deliverLocal(m){
   const copy={...m,id:serial++,account:a.id,who:p.id,localCopy:m.id,out:false,bcc:'',unread:true,box:'Inbox',star:false}
   applyRules(copy);mail.unshift(copy);recordAlert(copy);count++
  }
- return count
+ return count+deliverRemote(m)
 }
 function alertsPanel(){
  const rows=alerts.filter(a=>mail.some(m=>m.id===a.mid))
@@ -201,7 +201,7 @@ function devicesPanel(){
 function connect(){
  if(channel){channel.close();channel=null;peerCount=0;pendingSync=null;return devicesPanel()}
  try{
-  channel=new BroadcastChannel('inkfold-demo-'+location.pathname)
+  channel=new BroadcastChannel('inkfold-demo-'+location.pathname+'-'+me.email)
   channel.onmessage=({data})=>{
    if(data.type==='hello'){peerCount++;channel.postMessage({type:'ready'})}
    if(data.type==='ready')peerCount++
@@ -248,7 +248,7 @@ async function offlineAccess(){
  }catch{toast('Open the app over HTTPS or localhost to enable offline access.')}
 }
 function initExtras(){
- if(!location.search||params.get('start'))queueMicrotask(()=>{
+ if(params.get('start'))queueMicrotask(()=>{
   const start=params.get('start')
   authScreen(['register','setup','recover'].includes(start)?start:'login')
  })
@@ -332,7 +332,7 @@ function extraSubmit(form,d){
  switch(form.id){
  case 'accountForm':{
   const email=d.email.trim().toLowerCase()
-  if(accounts.some(a=>a.email===email))return toast('That address is already connected.')||true
+  if(Hub.exists(email.split('@')[1])||accounts.some(a=>a.email===email))return toast('That address is already connected.')||true
   account='box'+serial++
   accounts.push({id:account,email,name:d.name.trim()||email,signature:''})
   close();openBox('Inbox');toast('Demo account added');break
@@ -362,7 +362,7 @@ function extraAction(key,val,m){
  case 'format':formatText(val);break
  case 'securityInfo':$('#sealInfo').hidden=!$('#sealInfo').hidden;break
  case 'privacyLab':privacyPanel();break
- case 'secureCompose':compose({secure:true,to:accounts.find(a=>a.id!==sendingAccount()).email});break
+ case 'secureCompose':compose({secure:true,to:accounts.find(a=>a.id!==sendingAccount())?.email||(clientId===2?'jamie@inkfold.example':'hana@inkfold.example')});break
  case 'unseal':openSealed(m);break
  case 'relock':opened.delete(m.id);render();break
  case 'rules':rulesPanel();break
@@ -380,7 +380,7 @@ function extraAction(key,val,m){
  case 'notify':notify=!notify;alertsPanel();break
  case 'push':permission();break
  case 'clearAlerts':alerts=[];alertsPanel();break
- case 'demoPush':show('Notification preview',callout('Inkfoldmail · Now',hidePreviews?'A new letter arrived':'Hana Mori · A weekend in Kyoto')+option('related:0','mail-open','Open letter')+option('alerts','chevron-left','Notifications'));break
+ case 'demoPush':show('Notification preview',callout('Inkfoldmail · Now',hidePreviews?'A new letter arrived':mail.find(inAccount)?.subject||'A new letter arrived')+(mail.some(inAccount)?option('related:'+mail.find(inAccount).id,'mail-open','Open letter'):'')+option('alerts','chevron-left','Notifications'));break
  case 'removeOne':case 'removeAll':{
   const old=events,series=events.find(e=>e.id===+val).series
   events=events.filter(e=>key==='removeOne'?e.id!==+val:e.series!==series)

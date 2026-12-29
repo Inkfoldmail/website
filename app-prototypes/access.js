@@ -5,7 +5,7 @@ let users=[{name:'Jamie Rivera',local:'jamie.rivera',id:'home',otp:true,verified
 let activeUser=users[0],candidate=activeUser,accessPage='',recovery=false,authError=''
 let otherDevices=['Living room · Tablet','Studio · Laptop']
 let appTokens=[]
-const userAddress=u=>u.local+'@'+server.domain
+const userAddress=u=>u.local+'@'+(u.domain||server.domain)
 const pill=(text,kind='')=>`<span class="protocol ${kind}">${esc(text)}</span>`
 const protectedPill=text=>`<span class="protocol good">${ic('shield-check',13)}${esc(text)}</span>`
 const badges=(...items)=>`<div class="badges">${items.join('')}</div>`
@@ -25,33 +25,23 @@ function mailSecurity(m){
  option('privacyLab','lock-keyhole','About encrypted mail'))
 }
 function serverFields(){
- return `${field('Mail server','host',server.host,'text','required maxlength="180" autocomplete="off" placeholder="mail.example.com"')}${field('Email domain','domain',server.domain,'text','required maxlength="180" autocomplete="off" placeholder="example.com"')}
- <div class="pair">${field('IMAP · TLS','imap',server.imap,'number','min=1 max=65535 required')}${select('SMTP','smtp',[[465,'465 · TLS'],[587,'587 · STARTTLS']],server.smtp)}</div>
- ${field('CalDAV & CardDAV · HTTPS','dav',server.dav,'number','min=1 max=65535 required')}${flag('inviteOnly','Require an invitation to register',server.inviteOnly)}`
+ return field('Private vault endpoint','host',Hub.config().host,'text','readonly')+select('Verified domain','domain',Hub.ready().map(d=>[d.name,d.name]),server.domain)+badges(pill('JMAP · TLS'),pill('OPAQUE'),pill('DPoP'),pill('Invite only'))
 }
 function saveServer(data){
- const host=s=>s.toLowerCase().trim().replace(/^https:\/\//,'').replace(/\/$/,'')
- const valid=v=>v.length<=180&&v.split('.').every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
- const domain=host(data.domain),address=host(data.host)
- if(!valid(address)||!valid(domain))return false
- Object.assign(server,{host:address,domain,imap:+data.imap,smtp:+data.smtp,dav:+data.dav,inviteOnly:!!data.inviteOnly})
- for(const u of users){
-  const identity=accounts.find(a=>a.id===u.id)
-  if(identity)identity.email=userAddress(u)
- }
- me.email=userAddress(activeUser)
+ if(!Hub.ready().some(d=>d.name===data.domain))return false
+ server.host=Hub.config().host;server.domain=data.domain
  return true
 }
 function serverReview(){
- const rows=[['Incoming mail','IMAP',server.imap,'TLS'],['Outgoing mail','SMTP',server.smtp,server.smtp===587?'STARTTLS':'TLS'],['Calendar','CalDAV',server.dav,'HTTPS'],['Address book','CardDAV',server.dav,'HTTPS']]
- return callout(server.host,'Sample connection · Configuration preview only','kura')+
- rows.map(([title,protocol,port,security])=>`<div class="securityRow"><span>${title}<small>${protocol} · Port ${port}</small></span>${protectedPill(security)}</div>`).join('')+
- '<small class="testNote">These are selected settings. The demo does not contact a server, inspect certificates or send credentials.</small>'
+ const rows=[['Mailbox','JMAP over TLS','Tailnet'],['Authentication','OPAQUE','DPoP'],['Public mail','SMTP · Port 25','STARTTLS'],['Edge to vault','EVP','Mutual pins'],['Calendar & contacts','This device','Local']]
+ return callout(Hub.config().host,'Demo connection · '+server.domain,'kura')+
+ rows.map(([title,protocol,security])=>`<div class="securityRow"><span>${title}<small>${protocol}</small></span>${protectedPill(security)}</div>`).join('')+
+ '<small class="testNote">Simulated status. No server or certificate has been contacted.</small>'
 }
 function securityPanel(){
  show('Account & security',callout(activeUser.name,userAddress(activeUser),'kura')+
  badges(pill('Demo account'),pill(activeUser.otp?'2FA on':'2FA off',activeUser.otp?'good':'caution'))+
- option('serverPanel','globe','Mail server & protocols')+
+ option('serverStatus','globe','Mail server & protocols')+option('office:devices','lock-keyhole','Trusted devices & recovery')+option('office:personal','tag','My addresses')+
  option('secondFactor','shield-check','Two-step verification',activeUser.otp)+
  option('sessions','smartphone','Sessions & app passwords')+
  option('devices','refresh-cw','Devices & sync')+
@@ -73,10 +63,10 @@ function authScreen(step,error=''){
  modal='auth';app.inert=true;$('#chooser').inert=true
  const user=candidate||activeUser
  const code=step==='verify'?'246810':step==='confirm'?'135790':'884422'
- const headings={login:['Welcome back','Sign in to your self-hosted mailbox.'],register:['Create your mailbox','Join '+server.domain+' on your own mail server.'],verify:['One more step','Enter the demo authenticator code for '+userAddress(user)+'.'],confirm:['Verify your mailbox','Complete the example invitation for '+userAddress(user)+'.'],recover:['Recover access','Use a recovery code from your server administrator.'],reset:['Reset your password','Confirm the simulated reset for '+userAddress(user)+'.'],setup:['Your mail server','Choose how the app connects to your server.'],review:['Review connections','Check the protocols and ports before continuing.'],ready:['Your mailbox is ready',userAddress(user)+' is ready to use in this demo.']}
+ const headings={login:['Welcome back','Sign in to your self-hosted mailbox.'],register:['Create your mailbox','Join '+server.domain+' on your own mail server.'],verify:['One more step','Enter the demo authenticator code for '+userAddress(user)+'.'],confirm:['Verify your mailbox','Complete the example invitation for '+userAddress(user)+'.'],recover:['Recover access','Try the demo code. Recovering sign-in access leaves mailbox keys locked.'],reset:['Reset your password','Confirm the simulated reset for '+userAddress(user)+'.'],setup:['Your mail server','Choose how the app connects to your server.'],review:['Review connections','Check the private connection and security settings.'],ready:['Your mailbox is ready',userAddress(user)+' is ready to use in this demo.']}
  const [title,description]=headings[step]
  const link=(act,label)=>btn('auth:'+act,label,'textlink')
- const username=`<label>Mailbox name<div class="username"><input name="local" value="${step==='register'?'':esc(user.local)}" autocomplete="off" placeholder="alex" maxlength="48" required pattern="[a-zA-Z0-9._]+"><span>@${esc(server.domain)}</span></div></label>`
+ const username=`<label>Mailbox name<div class="username"><input name="local" value="${step==='register'?'':esc(user.local)}" autocomplete="off" placeholder="alex" maxlength="45" required pattern="[a-zA-Z0-9._\\-]+"><span>@${esc(server.domain)}</span></div></label>`
  const dummy=`<label>Demo password<input readonly type="password" aria-label="Demo password" value="demo-only-inkfold" autocomplete="off"></label>`
  let fields='',cta='',after=''
  if(step==='login'){
@@ -117,20 +107,17 @@ function accessError(msg){
  alert.textContent=msg
 }
 function openUser(user){
- activeUser=candidate=user
- if(!accounts.some(a=>a.id===user.id))accounts.push({id:user.id,email:userAddress(user),name:user.name,signature:user.name})
- me.name=user.name;me.email=userAddress(user)
- opened.clear();close();account=user.id==='home'?'all':user.id;openBox('Inbox')
- if(user.id!=='home'&&!mail.some(m=>m.account===account)){
-  mail.unshift({id:serial++,account,who:0,subject:'Welcome to Inkfoldmail',body:'Your demo mailbox is ready. Try writing to the Studio account or scheduling a meeting.',box:'Inbox',unread:true,label:0,stamp:'Just now'})
-  openBox('Inbox')
- }
+ const u=Hub.person(user.member)
+ if(u?.state!=='Active')return accessError('This sample mailbox is unavailable.')
+ Hub.switchTo(u.id)
+ openBox('Inbox')
 }
 function submitAccess(d){
- const matched=users.find(u=>u.local===d.local?.toLowerCase())
+ const principal=Hub.available().find(u=>u.local===d.local?.toLowerCase()&&Hub.dom(u.domain).name===server.domain)
+ const matched=principal?identity(principal):null
  switch(accessPage){
  case 'login':case 'recover':
-  if(!matched)return accessError('Use jamie.rivera or register a demo mailbox first.')
+  if(!matched)return accessError('Check the mailbox and domain, or try the sample inbox.')
   candidate=matched
   if(accessPage==='login')return matched.otp?authScreen('verify'):openUser(matched)
   if(d.code!=='884422')return accessError('Use the displayed example recovery code.')
@@ -144,11 +131,14 @@ function submitAccess(d){
   if(server.inviteOnly&&d.invite.toUpperCase()!=='INKFOLD')return accessError('Use the invitation INKFOLD for this demo.')
   if(matched||accounts.some(a=>a.email===d.local.toLowerCase()+'@'+server.domain))return accessError('That mailbox is taken. Try a different name.')
   if(!d.display.trim())return accessError('Enter a display name.')
-  candidate={id:'user'+serial++,name:d.display.trim(),local:d.local.toLowerCase(),otp:!!d.otp}
+  candidate={id:'home',name:d.display.trim(),local:d.local.toLowerCase(),otp:!!d.otp,domain:server.domain}
   return authScreen('confirm')
  case 'confirm':
   if(d.code!=='135790')return accessError('Check the demo code and try again.')
-  candidate.verified=true;users.push(candidate);return authScreen('ready')
+  const added=Hub.register(candidate.name,candidate.local,candidate.domain)
+  if(!added)return authScreen('register','Use a unique mailbox name on this domain.')
+  candidate.verified=true;candidate.member=added.id;added.auth=candidate
+  return authScreen('ready')
  case 'verify':
   if(d.code!=='246810')return accessError('Check the demo code and try again.')
   return openUser(candidate)
@@ -158,9 +148,9 @@ function submitAccess(d){
 function accessAction(key,val,m){
  switch(key){
  case 'auth':authScreen(val);break
- case 'login':case 'signOut':case 'register':candidate=activeUser;opened.clear();authScreen(key==='register'?'register':'login');break
- case 'authTheme':dark=!dark;document.body.classList.toggle('dark',dark);authScreen(accessPage);break
- case 'enterDemo':openUser(users[0]);break
+ case 'login':case 'signOut':case 'register':candidate=activeUser;server.domain=activeUser.domain;opened.clear();authScreen(key==='register'?'register':'login');break
+ case 'authTheme':dark=!dark;document.body.classList.toggle('dark',dark);panel.querySelector('.gateArt .watercolour').outerHTML=scene(dark?'flight-night':'flight-day');panel.querySelector('[data-do=authTheme]').outerHTML=btn('authTheme',ic(dark?'sun':'moon'),'tool',dark?'Day mode':'Night mode');break
+ case 'enterDemo':openUser(identity(Hub.person(1)));break
  case 'fillCode':$('#accessForm').elements.code.value=val;break
  case 'securityCenter':securityPanel();break
  case 'mailTrust':mailSecurity(m);break

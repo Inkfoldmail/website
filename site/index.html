@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="flight.css">
 <link rel="stylesheet" href="type.css">
 <link rel="stylesheet" href="studio.css">
-<meta name="theme-color" content="#e7edfa"><script src="theme.js"></script><link rel="stylesheet" href="theme.css"></head>
+<meta name="theme-color" content="#e7edfa"><script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="product.css"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
  <!-- GitHub mark from Primer Octicons.
@@ -63,7 +63,7 @@ SOFTWARE.
 
   <header class="wrap">
    <a class="brand" href="#top"><img src="mark.svg" width="46" height="46" alt="">inkfoldmail</a>
-   <nav aria-label="Main" id="navigation"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+   <nav aria-label="Main" id="navigation"><a href="#product">The app</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
    <div class="header-tools"><button type="button" class="theme-switch" data-theme-switch aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
 </button><a class="btn small" href="https://github.com/Inkfoldmail/inkfoldmail"><svg class="github-mark" aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
@@ -74,7 +74,7 @@ SOFTWARE.
    <h1 id="headline">Mail that only<br>you can open.</h1>
    <p>Private email for your household, sealed on arrival and kept on your own server at home.</p>
    <div class="actions">
-    <a class="btn" href="https://github.com/Inkfoldmail/inkfoldmail"><svg class="github-mark" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
+    <a class="btn" href="app-prototypes/index.html" data-app-url="app-prototypes/index.html">Try the demo <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
     <a class="watch" href="#how" id="watch"><svg class="icon"><use href="#play"/></svg>See how it works</a>
    </div>
   </div>
@@ -96,6 +96,32 @@ SOFTWARE.
    <p>No ads, no tracking, and no one reading along.</p>
   </div>
  </section>
+ <section class="wrap product-home" id="product" aria-labelledby="product-title">
+ <div class="product-intro"><div><h2 id="product-title">From a letter to a plan.</h2>
+ <p class="product-lead">Hana has a weekend in Kyoto in mind. Open her letter and let Ori put the planning call on your calendar.</p></div>
+ <div class="product-actions"><a class="product-main" data-app-url="app-prototypes/index.html" href="app-prototypes/index.html">Open the demo <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a class="product-link" data-app-url="app-prototypes/review.html" href="app-prototypes/review.html">Explore 133 screens <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></div>
+ <p class="product-note">Interactive prototype · Sample data only · No email leaves your device.</p>
+ <div class="product-tour">
+ <div class="product-tabs" role="group" aria-label="App previews"><button type="button" data-screen="inbox" data-description="Hana shares a photo from Kyoto and asks when to plan the trip." data-route="app-prototypes/review.html?screen=inbox" aria-pressed="true" aria-controls="product-frame">Inbox</button>
+<button type="button" data-screen="calendar" data-description="Turn the time in a letter into an event, invite a friend and see the week ahead." data-route="app-prototypes/review.html?screen=calendar" aria-pressed="false" aria-controls="product-frame">Calendar</button>
+<button type="button" data-screen="contacts" data-description="Open a contact to find your recent letters and plans together." data-route="app-prototypes/review.html?screen=contacts" aria-pressed="false" aria-controls="product-frame">Contacts</button>
+<button type="button" data-screen="ori-results" data-description="Ask Ori to find letters by sender, date or topic. The demo searches sample messages locally." data-route="app-prototypes/review.html?screen=ori-results" aria-pressed="false" aria-controls="product-frame">Ask Ori</button>
+<button type="button" data-screen="letter" data-description="Read the same letter on a smaller screen, then reply or add the meeting to your calendar." data-route="app-prototypes/review.html?screen=letter&amp;platform=ios" aria-pressed="false" aria-controls="product-frame">Phone</button>
+<button type="button" data-screen="overview" data-description="Manage accounts and domains, check the mail queue and see when the vault is connected." data-route="app-prototypes/review.html?screen=overview" aria-pressed="false" aria-controls="product-frame">Admin</button>
+<button type="button" data-screen="send" data-description="Watch a note fold into Ori. Tsuru carries it over the lake, then brings the reply home after dark." data-route="app-prototypes/review.html?screen=send" aria-pressed="false" aria-controls="product-frame">Delivery</button>
+</div>
+ <figure class="product-frame" id="product-frame" data-kind="inbox">
+ <img src="product/light-inbox.jpg" data-preview="inbox" data-day="product/light-inbox.jpg" data-night="product/dark-inbox.jpg" loading="lazy" alt="Hana’s letter with a cherry blossom photo and a calendar suggestion from Ori.">
+<img hidden data-preview="calendar" data-day="product/light-calendar.jpg" data-night="product/dark-calendar.jpg" loading="lazy" alt="Inkfoldmail weekly calendar with colour-coded personal and work events.">
+<img hidden data-preview="contacts" data-day="product/light-contacts.jpg" data-night="product/dark-contacts.jpg" loading="lazy" alt="Hana Mori’s contact card, recent correspondence and upcoming events.">
+<img hidden data-preview="ori-results" data-day="product/light-ori-results.jpg" data-night="product/dark-ori-results.jpg" loading="lazy" alt="Ori’s search results with a reason for each match.">
+<img hidden data-preview="letter" data-day="product/light-letter.jpg" data-night="product/dark-letter.jpg" loading="lazy" alt="The Kyoto letter on an iPhone layout.">
+<img hidden data-preview="overview" data-day="product/light-overview.jpg" data-night="product/dark-overview.jpg" loading="lazy" alt="The server owner’s overview showing domains, mail flow and the status of the private vault.">
+<video hidden controls playsinline preload="none" poster="product/departure.jpg" src="product/delivery.mp4" aria-label="A letter folds into Ori and flies with Tsuru. At night, a reply arrives and unfolds."></video>
+ </figure>
+ <div class="product-cap"><p aria-live="polite">Hana shares a photo from Kyoto and asks when to plan the trip.</p><a class="product-link" data-open-screen data-app-url="app-prototypes/review.html?screen=inbox" href="app-prototypes/review.html?screen=inbox">Try this screen <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+ </div>
+</section>
  <section class="story" id="how" aria-labelledby="steps-title">
   <div class="wrap storyinner">
    <div class="picture">
@@ -117,7 +143,8 @@ SOFTWARE.
  <section class="questions wrap" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Common questions</h2>
   <div>
-   <details><summary>What does hosting my own mail mean?</summary><p>You run a small server at home that stores your household’s email. You’re responsible for keeping the server running, installing updates and backing up your mail.</p></details>
+   <details><summary>Can I try the app without a server?</summary><p>Yes. The browser demo uses fictional mailboxes and resets when you reload. Try Web, iOS, Android, macOS, Windows or Linux layouts. These are previews, so use only sample messages.</p></details>
+   <details><summary>What does hosting my own mail mean?</summary><p>A public mail server receives letters and seals them for a private server at home, where your household’s mail is stored. You’re responsible for keeping the server running, installing updates and backing up your mail.</p></details>
    <details><summary>What if my server goes offline?</summary><p>While your server is offline, mail waits for it to reconnect. Bring the server back online to receive waiting letters.</p></details>
    <details><summary>Can inkfoldmail reset my key?</summary><p>No. Your key stays on your devices. If you lose every copy, inkfoldmail can’t open your stored letters for you. Plan how you’ll keep a safe copy before you begin.</p></details>
    <details><summary>Does inkfoldmail read my email for ads?</summary><p>No. There are no ads or trackers in inkfoldmail. Your server stores your letters sealed, and only your devices hold the key to open them.</p></details>
@@ -130,10 +157,10 @@ SOFTWARE.
 </main>
 <footer class="wrap">
  <a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">inkfoldmail</a>
- <nav aria-label="Footer"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+ <nav class="site-links" aria-label="Footer"><a href="#product">The app</a><a href="brand.html">Brand book</a><a href="marketing.html">Marketing</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
 </footer>
 <script src="main.js"></script>
 <script src="flight.js"></script>
 
-<div id="art-library" hidden><img data-source="crescent" src="art/crescent.webp" alt=""><img data-source="kura" src="art/kura.webp" alt=""><img data-source="padlock" src="art/padlock.webp" alt=""><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="day" src="motion/day.webp" alt=""><img data-source="night" src="motion/night.webp" alt=""><img data-source="dusk" src="motion/dusk.webp" alt=""></div><script src="paper.js"></script><script src="studio.js"></script></body>
+<div id="art-library" hidden><img data-source="crescent" src="art/crescent.webp" alt=""><img data-source="kura" src="art/kura.webp" alt=""><img data-source="padlock" src="art/padlock.webp" alt=""><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="day" src="motion/day.webp" alt=""><img data-source="night" src="motion/night.webp" alt=""><img data-source="dusk" src="motion/dusk.webp" alt=""></div><script src="paper.js"></script><script src="studio.js"></script><script src="product.js"></script></body>
 </html>

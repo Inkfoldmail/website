@@ -4,10 +4,11 @@
 
 | Area | Prototype behavior | Production dependency |
 | --- | --- | --- |
-| Server setup | Choose the mail host, domain, IMAP port, submission security, DAV port and invitation policy. Review protocol badges. | Real server discovery, certificate checks, capabilities and tenant policy. |
+| Installation | Review edge and vault pairing, domain checks, quotas, queue replay and service health. | Real discovery, certificate validation, signed routing and operational telemetry. |
+| Roles and addresses | Switch between the installation owner, a domain administrator and members. Review invitations and alias requests. | Enforce domain and account grants on every operation and revoke active sessions when grants change. |
 | Registration and sign-in | Create a sample mailbox, reject duplicate names and invalid invitations, verify a code, sign in, recover access and sign out. The password field is read-only. | Account provisioning, actual identity verification, password handling and session isolation. |
 | Account security | Toggle two-step verification, sign out sample sessions and create or revoke simulated app passwords. | Server-generated challenges, real device sessions, credential issuance and revocation. |
-| Protocols | View IMAP over TLS, SMTP with TLS or STARTTLS, CalDAV and CardDAV over HTTPS. Inspect SPF, DKIM and DMARC examples from message details. | Trusted server authentication results, negotiated transport and certificate information. Badges are illustrative. |
+| Protocols | Review sample private mailbox access, server transport and device security. Inspect SPF, DKIM and DMARC examples from message details. | Trusted server authentication results, negotiated transport and certificate information. Badges are illustrative. |
 | Encryption | Web Crypto seals the body with AES-GCM and wraps the content key for each address with RSA-OAEP. Switch demo inboxes to open or relock the letter. | All keys and both endpoints live in one tab. Identity verification, isolated private keys, independent recipients and encrypted attachments are absent. This cannot provide production end-to-end security. |
 
 ## Mail, calendar and contacts
@@ -34,4 +35,4 @@ Snapshot transfer uses BroadcastChannel between opted-in tabs on one origin. Sea
 
 ## Review coverage
 
-The gallery includes 1,088 Chromium captures, with 92 screens per theme on each phone and 90 per theme for Web and each desktop layout. The client and its tests use fixtures. Real server interoperability, native device behavior, remote push and model-dependent generation require separate testing.
+The [current gallery](screenshots#readme) pairs 133 examples with 266 light and dark captures. The previous 1,088 captures remain in the archive. See [server integration notes](SERVER-NOTES.md) for production dependencies. The client and its tests use fixtures. Real server interoperability, native device behavior, remote push and model-dependent generation require separate testing.

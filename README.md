@@ -11,6 +11,14 @@ The website and artwork for [inkfoldmail](https://github.com/Inkfoldmail/inkfold
 
 **[Visit the website](https://inkfoldmail.github.io/website/) · [Brand book](https://inkfoldmail.github.io/website/brand.html#downloads) · [Marketing gallery](https://inkfoldmail.github.io/website/marketing.html#downloads)**
 
+## Explore the apps
+
+[Open the demo](https://inkfoldmail.github.io/website/app-prototypes/) · [Browse 133 screens](https://inkfoldmail.github.io/website/app-prototypes/review.html) · [View light and dark screenshots](app-prototypes/screenshots#readme) · [Watch Ori in flight](https://inkfoldmail.github.io/website/product/delivery.mp4)
+
+The [app prototypes](app-prototypes) simulate a household mail server with sample data. The website, brand book and marketing gallery share a product tour. The two galleries include individual JPG and MP4 downloads.
+
+To rebuild the two standalone demo pages and their published copies under `site/app-prototypes/`, run `python3 app-prototypes/build.py`. Run `python3 app-prototypes/qa/gallery.py` after updating screenshots.
+
 ## Download artwork
 
 Open **Downloads** in either gallery to jump to a collection. Select a format under any design to save it individually.
@@ -47,6 +55,7 @@ node tools/render.cjs art logos banners ads postcards
 To create portable copies with every downloadable file embedded, use Python 3. These copies are large, so keep them outside the published directory.
 
 ```sh
+python3 tools/standalone.py index inkfoldmail-website.html
 python3 tools/standalone.py brand inkfoldmail-brand.html
 python3 tools/standalone.py marketing inkfoldmail-marketing.html
 ```

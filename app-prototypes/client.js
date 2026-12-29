@@ -12,8 +12,8 @@ const boxes={Inbox:'inbox',Starred:'star',Sent:'send',Drafts:'file-text',Archive
 const colors=['#9278df','#f0a255','#34ae91','#da7895','#6587dc']
 let labels=['Personal','Work','Travel','Keepsakes']
 let people=['Hana Mori','Leo Bennett','Amara Brooks','Sofia Reyes','Arjun Patel','Claire Wilson','Noah Ellis','Miles Cole','Ken Ito','Jamie Rivera','Lucy Walsh','David Park'].map((name,id)=>({name,id,email:name.toLowerCase().replace(' ','.')+'@example.com',role:['Photographer','Product designer','Creative director','Illustrator','Engineer','Writer','Architect','Art director','Chef','Designer','Editor','Professor'][id],phone:`+1 (415) 555-01${20+id}`}))
-const me=people[9], person=id=>people.find(p=>p.id===+id)
-const avatar=(p,size=40)=>p.id<12?`<img class="avatar" src="${asset('p'+p.id+'.webp')}" width="${size}" height="${size}" alt="">`:`<span class="avatar" style="width:${size}px;height:${size}px">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`
+let me=people[9];const person=id=>people.find(p=>p.id===+id)
+const avatar=(p,size=40)=>(p.pic??p.id)<12?`<img class="avatar" src="${asset('p'+(p.pic??p.id)+'.webp')}" width="${size}" height="${size}" alt="">`:`<span class="avatar" style="width:${size}px;height:${size}px">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`
 const today='2026-04-08', friday='2026-04-10'
 const date=d=>new Date(d+'T12:00:00'), iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 const shift=(d,n)=>{let t=date(d);t.setDate(t.getDate()+n);return iso(t)}
@@ -108,7 +108,7 @@ function thinking(note,then,preview=false){
 
 // In-memory delivery queue. The prototype never connects to a mail provider.
 let foldersOpen=false, selectedSet=null, delivery=null, received=0, hidePreviews=false, motionOn=true
-const blocked=new Set()
+let blocked=new Set()
 const extras={Scheduled:'clock-arrow-up',Snoozed:'alarm-clock',Spam:'shield-alert'}
 function timings(ms){
  return new Date(ms).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
@@ -168,6 +168,7 @@ function dispatch(item){
     original.body=await decryptBody(original)
     original.sealed=null
    }
+   undoRemote(item.id)
    const relatedIds=mail.filter(x=>x.localCopy===item.id).map(x=>x.id)
    mail=mail.filter(m=>m!==item&&m.localCopy!==item.id)
    alerts=alerts.filter(a=>!relatedIds.includes(a.mid))
@@ -186,10 +187,11 @@ const arrivals=[
  [3,'A postcard on its way','I finally found a stamp for your postcard. Keep an eye on the letterbox!',0]
 ]
 function receive(reply){
+ if(!Hub.config().online)return toast('Mail is waiting for the vault to reconnect.')
  const [who,subject,body,label]=arrivals[received++%arrivals.length]
  const id=reply?reply.who:who
  const item={id:serial++,who:id,thread:reply?(reply.thread??reply.id):undefined,subject:reply?'Re: '+(reply.subject||'Your note').replace(/^Re:\s*/i,''):subject,
- body:reply?'Thanks for your note, Jamie. It was lovely to hear from you! I’ll write back properly this evening.':body,
+ body:reply?'Thanks for your note. It was lovely to hear from you! I’ll write back properly this evening.':body,
  label:reply?reply.label:label,stamp:'Just now',box:blocked.has(id)?'Spam':'Inbox',unread:true,star:false}
  item.account=reply?.account||sendingAccount();applyRules(item);recordAlert(item);mail.unshift(item)
  if(item.box==='Spam'){render();toast('Blocked sender · Moved to Spam');return}
@@ -203,7 +205,7 @@ function receive(reply){
 function dueQueue(){
  const item=mail.find(m=>m.due&&m.due<=Date.now()&&['Snoozed','Scheduled'].includes(m.box))
  if(!item)return
- if(modal||undo||document.hidden){setTimeout(dueQueue,1000);return}
+ if(modal||undo||document.hidden||Hub.shown()||item.box==='Scheduled'&&sendProblem([item.recipient,item.cc,item.bcc].join(','))){setTimeout(dueQueue,1000);return}
  if(item.box==='Scheduled'){dispatch(item);return}
  item.box=blocked.has(item.who)?'Spam':'Inbox';item.due=null;item.unread=true;item.stamp='Just now'
  render()
@@ -299,6 +301,10 @@ document.addEventListener('change',e=>{
  }
 })
 function startSend(form){
+ const record=Object.fromEntries(new FormData(form))
+ const trouble=sendProblem([record.to,record.cc,record.bcc].join(','))
+ if(trouble)return toast(trouble)
+
  if(form.elements?.secure?.checked&&!composeData.sealed)return sealMessage(form)
  if($('.schedule').hidden)return saveMessage(false)
  const fields=Object.fromEntries(new FormData(form))
@@ -318,8 +324,8 @@ const theme=()=>tool('theme',dark?'sun':'moon',dark?'Day mode':'Night mode')
 const find=()=>`<div class="find">${ic('search',18)}<input type="text" aria-label="Search ${view}" id="search" placeholder="Search ${view}" value="${esc(query)}" autocomplete="off">${query?tool('clear','x','Clear search'):'<kbd>/</kbd>'}${view==='mail'?tool('oriFind','sparkles','Find with Ori','oriFind')+tool('findTools','sliders-horizontal','Advanced search','advanced'):''}</div>`
 const compact=()=>innerWidth<1090
 function header(){
- if(mobile)return `<header>${tool('drawer','menu','Open navigation')}${brand()}${btn('settings',avatar(me,34),'profile','Profile and settings')}</header>`
- return `<header>${compact()?tool('drawer','menu','Open navigation')+createButton('smallCreate primary'):brand()}<nav aria-label="Workspace">${tabBar()}</nav>${find()}<div class="actions">${switcher()}<i class="separator"></i>${theme()}${tool('settings','settings','Settings')}${btn('settings',avatar(me,34),'profile','Profile and settings')}</div></header>`
+ if(mobile)return `<header>${tool('drawer','menu','Open navigation')}${brand()}${btn('profile',avatar(me,34),'profile','Profile and settings')}</header>`
+ return `<header>${compact()?tool('drawer','menu','Open navigation')+createButton('smallCreate primary'):brand()}<nav aria-label="Workspace">${tabBar()}</nav>${find()}<div class="actions">${switcher()}<i class="separator"></i>${theme()}${tool('settings','settings','Settings')}${btn('profile',avatar(me,34),'profile','Profile and settings')}</div></header>`
 }
 const createAction=()=>({mail:['compose','square-pen','Compose'],calendar:['newEvent','calendar-plus','New event'],contacts:['newContact','user-round-plus','New contact']})[view]
 function createButton(cls='primary compose'){
@@ -366,7 +372,7 @@ return `<section class="reader pane"><div class="utilities">${back}${tool('move:
 <div class="deliveryMeta">${scheduleNotice(m)}${letterMeta(m)}${m.cc?'<small>Cc '+esc(m.cc)+'</small>':''}${m.out&&m.bcc?'<small>Bcc '+esc(m.bcc)+'</small>':''}</div><div class="copy">${m.out||m.localCopy||m.sealed?'':`<p>Hi ${esc(me.name.split(' ')[0])},</p>`}${m.sealed?lockedLetter(m):richBody(m.body)}${m.id===0?btn('photo',`<img src="${asset('kyoto.webp')}" alt="Cherry blossoms on a sunny riverside in Kyoto">`,'kyoto','Enlarge Kyoto photo'):''}${m.extra?`<p>${esc(m.extra)}</p>`:''}${m.out||m.localCopy||m.sealed?'':`<p class="sign">${m.id===0?'Hana':esc(p.name.split(' ')[0])}</p>`}</div>
 ${m.invite?inviteCard(m):''}${m.files?.length?'<div class="files">'+fileButtons(m.files)+'</div>':''}
 ${plan?`<div class="suggest">${ori()}<div><strong>${ic(added?'calendar-check':'sparkles',15)}${added?'On your calendar':'Suggested by Ori'}</strong><small>${esc(added?added.title:plan[0])} · ${fmt(added?added.day:plan[1])}, ${time(added?added.start:plan[2])}</small></div>${btn(added?'event:'+added.id:'suggest',added?'View event':'Add to calendar','secondary')}</div>`:''}
-${thread(m)}</article></div><div class="replies">${m.box==='Sent'?btn('sampleReply',ic('mail-plus',17)+'Receive reply','secondary'):''}${m.box==='Drafts'?btn('editDraft',ic('square-pen',17)+'Edit draft','secondary'):btn('reply',ic('reply',17)+'Reply','secondary')}${btn('forward',ic('forward',17)+'Forward','secondary')}${btn('draft',ic('sparkles',16)+'Draft with Ori','textlink')}</div>
+${m.destinations?.map(uid=>btn('member:'+uid,'Preview '+esc(Hub.person(uid).name)+'’s inbox','secondary reviewDest')).join('')||''}${thread(m)}</article></div><div class="replies">${m.box==='Sent'?btn('sampleReply',ic('mail-plus',17)+'Receive reply','secondary'):''}${m.box==='Drafts'?btn('editDraft',ic('square-pen',17)+'Edit draft','secondary'):btn('reply',ic('reply',17)+'Reply','secondary')}${btn('forward',ic('forward',17)+'Forward','secondary')}${btn('draft',ic('sparkles',16)+'Draft with Ori','textlink')}</div>
 </section>`
 }
 
@@ -420,11 +426,11 @@ const titles=week.map(dayHead).join('')
 const hrs=Array.from({length:24},(_,i)=>String(i).padStart(2,'0')+':00')
 const entries=query?[...new Set(events.map(e=>e.day).filter(d=>onDay(d).length))].sort():[day]
 let agenda=entries.map(d=>`<div class="agendahead"><h2>${fmt(d,{weekday:'long',month:'short',day:'numeric'})}</h2>${tool('dayEvent:'+d,'plus','Add event')}</div>${onDay(d).map(e=>btn('event:'+e.id,`<span>${time(e.start)}<small>${e.duration} min</small></span><i style="--color:${colors[e.label%5]}"></i><div><strong>${esc(e.title)}</strong><small>${esc(e.who!==''?person(e.who).name:labels[e.label])}</small></div>`,'agendaevent')).join('')||freeDay()}`).join('')
-return `<section class="calendar pane"><div class="listhead"><h1>${query?'Results':monthTitle()}</h1>${btn('today','Today','secondary')}${tool('period:-1','chevron-left','Previous')}${tool('period:1','chevron-right','Next')}${!mobile?btn('calendarView',ic(monthView?'calendar-range':'calendar',17)+(monthView?'Week':'Month'),'secondary'):''}${!mobile?ask():''}</div>
-${mobile?find():''}${query||mobile?`<div class="scroll agenda">${!query?`<div class="days">${titles}</div>`:''}${agenda||illustration('No matching plans','Try searching for a different word.','luna','clear','Clear search')}</div>`:monthView?`<div class="monthdays" style="--weeks:${monthGrid().length/7}">${week.map(d=>`<span>${weekday(d)}</span>`).join('')}${monthGrid().map(d=>`<div class="${day.slice(0,7)!==d.slice(0,7)?'faded':''}">${btn('day:'+d,daynum(d),d===day?'picked':'',fmt(d))}${onDay(d).map(e=>eventChip(e)).join('')}</div>`).join('')}</div>`:`<div class="days">${titles}</div><div class="scroll timeline"><div class="hours">${hrs.map(h=>`<time>${time(h)}</time>`).join('')}</div>${week.map(d=>`<div class="daycol ${d===day?'focusday':''}">${hrs.map(h=>`<button class="slot" data-do="slot:${d}:${h.slice(0,2)}" aria-label="Add event ${fmt(d)} at ${time(h)}"></button>`).join('')}${weekEvents(d)+(d===day&&!onDay(d).length?btn('newEvent',paper(dark?'luna':'pip')+'A free day','freeDay','Add an event'):'')}</div>`).join('')}</div>`}
+return `<section class="calendar pane"><div class="listhead"><h1>${query?'Results':mobile?btn('calendarView',monthTitle()+ic(monthView?'chevron-up':'chevron-down',15),'calToggle',monthView?'Show week':'Show month'):monthTitle()}</h1>${btn('today','Today','secondary')}${tool('period:-1','chevron-left','Previous')}${tool('period:1','chevron-right','Next')}${!mobile?btn('calendarView',ic(monthView?'calendar-range':'calendar',17)+(monthView?'Week':'Month'),'secondary'):''}${!mobile?ask():''}</div>
+${mobile?find():''}${query||mobile?`<div class="scroll agenda">${!query?monthView?`<div class="mini phoneMonth">${week.map(d=>`<span>${weekday(d)}</span>`).join('')}${monthGrid().map(d=>btn('day:'+d,daynum(d)+(onDay(d).length?'<i></i>':''),(d===day?'picked ':'')+(day.slice(0,7)!==d.slice(0,7)?'faded':''),fmt(d))).join('')}</div>`:`<div class="days">${titles}</div>`:''}${agenda||illustration('No matching plans','Try searching for a different word.','luna','clear','Clear search')}</div>`:monthView?`<div class="monthdays" style="--weeks:${monthGrid().length/7}">${week.map(d=>`<span>${weekday(d)}</span>`).join('')}${monthGrid().map(d=>`<div class="${day.slice(0,7)!==d.slice(0,7)?'faded':''}">${btn('day:'+d,daynum(d),d===day?'picked':'',fmt(d))}${onDay(d).map(e=>eventChip(e)).join('')}</div>`).join('')}</div>`:`<div class="days">${titles}</div><div class="scroll timeline"><div class="hours">${hrs.map(h=>`<time>${time(h)}</time>`).join('')}</div>${week.map(d=>`<div class="daycol ${d===day?'focusday':''}">${hrs.map(h=>`<button class="slot" data-do="slot:${d}:${h.slice(0,2)}" aria-label="Add event ${fmt(d)} at ${time(h)}"></button>`).join('')}${weekEvents(d)+(d===day&&!onDay(d).length?btn('newEvent',paper(dark?'luna':'pip')+'A free day','freeDay','Add an event'):'')}</div>`).join('')}</div>`}
 </section>`
 }
-const favorites=new Set([0,2,3])
+let favorites=new Set([0,2,3])
 const contactMatches=p=>!p.removed&&(folder!=='fav'||favorites.has(p.id))&&[p.name,p.email,p.role].join(' ').toLowerCase().includes(query.toLowerCase())
 function directory(){
 let list=people.filter(contactMatches).sort((a,b)=>a.name.localeCompare(b.name))
@@ -470,6 +476,7 @@ document.addEventListener('lostpointercapture',e=>{
 })
 document.addEventListener('dblclick',e=>{if(e.target.matches('.grip'))sizeList(0,true)})
 document.addEventListener('keydown',e=>{
+if(Hub.shown())return
  if(!e.target.matches('.grip'))return
  const width=$('.inbox').offsetWidth
  const targets={ArrowLeft:width-16,ArrowRight:width+16,Home:304,End:510,Enter:0}
@@ -560,7 +567,7 @@ show(data.heading||'New message',`<form id="composeForm">${senderSelect(data)}${
 function replyData(auto=false){
 let m=current(),p=person(m.who)
 let drafts=['Friday at 2 PM works for me! That view is beautiful. Let’s pick a few places to visit on our call.','I’ll send the updated screens by Thursday. I agree that the illustrations need more room.','Saturday at 10 sounds perfect! See you on Oak Street.','I’ll review the milestones before standup. Thanks for the update!','Lisbon looks lovely! I can’t wait to see the postcards.','I’d love to come over on Sunday. I’ll bring a record.']
-return {heading:'Reply',account:m.account,thread:m.thread??m.id,to:p.email,label:m.label,subject:m.subject.startsWith('Re:')?m.subject:'Re: '+m.subject,body:auto?`Hi ${p.name.split(' ')[0]},\n\n${drafts[m.id]||`Thanks for sharing this. I’ll take another look at ${m.subject.toLowerCase()} and get back to you soon.`}\n\nJamie`:''}
+return {heading:'Reply',account:m.account,thread:m.thread??m.id,to:p.email,label:m.label,subject:m.subject.startsWith('Re:')?m.subject:'Re: '+m.subject,body:auto?`Hi ${p.name.split(' ')[0]},\n\n${drafts[m.id]||`Thanks for sharing this. I’ll take another look at ${m.subject.toLowerCase()} and get back to you soon.`}\n\n${me.name.split(' ')[0]}`:''}
 }
 function aiPanel(){
 let m=current(),isMail=view==='mail'&&m,p=view==='contacts'?person(contact):isMail?person(m.who):null
@@ -609,7 +616,7 @@ const p=m&&person(m.who)
 let scrollPos=$('.letter')?.scrollTop
 const oldFocus=document.activeElement?.dataset?.do
 if(delivery)return finishDelivery(key==='undoDispatch')
-if(extraAction(key,val,m))return
+if(portalAction(key,val)||extraAction(key,val,m))return
 if(key==='copies'){$('.copies').hidden=!$('.copies').hidden;return}
 if(key==='schedule'){
  const el=$('.schedule');el.hidden=!el.hidden
@@ -654,7 +661,7 @@ case 'platforms':return show('Switch platform',Object.entries(platforms).map(([k
 case 'os':platform=val;break
 case 'drawer':show('Navigation',`<div class="actions">${switcher()}${theme()}</div>${sidebar()}`,'drawer');return
 case 'theme':dark=!dark;close();break
-case 'settings':return show('Settings',`<div class="identity">${avatar(me,46)}<span><strong>${esc(me.name)}</strong><small>${esc(me.email)}</small></span></div>${settingsLinks()}${option('platforms',platformIcon(platform),'Platform · '+platforms[platform])}${option('theme',dark?'sun':'moon',dark?'Day mode':'Night mode')}${btn('companions',paper(friend)+'Paper friend · '+friends[friend],'option pal')}${option('motion','send',motionOn?'Turn off delivery animation':'Turn on delivery animation')}${option('privacy',hidePreviews?'eye':'eye-off',hidePreviews?'Show message previews':'Hide message previews')}${option('oriBrain','sparkles','Ori intelligence')}${option('blocks','ban','Blocked senders')}${option('density','list',dense?'Comfortable spacing':'Compact spacing')}${option('handwriting','pen-line',handwriting?'Use standard message text':'Use handwritten message text')}${option('size','settings-2',large?'Standard text':'Larger text')}<p class="hint">Interactive mockup with sample data. Ori searches locally. Writing suggestions use sample text unless enabled in Ori intelligence. Reload to restore the demo.</p>`,'compact')
+case 'settings':return show('Settings',`<div class="identity">${avatar(me,46)}<span><strong>${esc(me.name)}</strong><small>${esc(me.email)}</small></span></div>${option('profile','circle-user-round','Your workspace')}${Hub.admin()?option('office:overview','shield-check','Admin console'):''}${option('tour','sparkles','Paper moments')}${settingsLinks()}${option('platforms',platformIcon(platform),'Platform · '+platforms[platform])}${option('theme',dark?'sun':'moon',dark?'Day mode':'Night mode')}${btn('companions',paper(friend)+'Paper friend · '+friends[friend],'option pal')}${option('motion','send',motionOn?'Turn off delivery animation':'Turn on delivery animation')}${option('privacy',hidePreviews?'eye':'eye-off',hidePreviews?'Show message previews':'Hide message previews')}${option('oriBrain','sparkles','Ori intelligence')}${option('blocks','ban','Blocked senders')}${option('density','list',dense?'Comfortable spacing':'Compact spacing')}${option('handwriting','pen-line',handwriting?'Use standard message text':'Use handwritten message text')}${option('size','settings-2',large?'Standard text':'Larger text')}<p class="hint">Interactive mockup with sample data. Ori searches locally. Writing suggestions use sample text unless enabled in Ori intelligence. Reload to restore the demo.</p>`,'compact')
 case 'size':close();large=!large;break
 case 'view':go(val);break
 case 'back':detail=false;if(keptUnread!=null){keptUnread=null;selected=listMail()[0]?.id}break
@@ -682,7 +689,7 @@ case 'improve':return thinking('Giving your words a little polish…',()=>{
 let box=$('textarea'),to=people.find(p=>p.email===$('[name=to]').value)
 let body=box.value.trim().replace(/^hi [^,\n]+,\s*/i,'').replace(/\n+Jamie$/i,'').replace(/\bthx\b/gi,'Thank you').replace(/\bpls\b/gi,'please').replace(/ +/g,' ')
 if(!body)body=`I wanted to follow up on ${$('[name=subject]').value||'our conversation'}. Do you have time to catch up this week?`
-box.value=`Hi ${to?.name.split(' ')[0]||'there'},\n\n${body[0].toUpperCase()+body.slice(1)}${/[.?!]$/.test(body)?'':'.'}\n\nJamie`
+box.value=`Hi ${to?.name.split(' ')[0]||'there'},\n\n${body[0].toUpperCase()+body.slice(1)}${/[.?!]$/.test(body)?'':'.'}\n\n${me.name.split(' ')[0]}`
 })
 case 'saveDraft':if($('[name=to]').value&&!$('[name=to]').reportValidity())return;return saveMessage(true)
 case 'newContact':return contactForm()
@@ -698,7 +705,7 @@ case 'meet':return newEvent({who:contact,title:'Catch up with '+person(contact).
 case 'calendarView':monthView=!monthView;break
 case 'day':day=val;query='';monthView=false;break
 case 'today':day=today;query='';break
-case 'period':case 'month':query='';if(key==='period'&&(!monthView||mobile))day=shift(day,+val*7);else{let first=date(monthStart(day));first.setMonth(first.getMonth()+Number(val));day=iso(first)}break
+case 'period':case 'month':query='';if(key==='period'&&!monthView)day=shift(day,+val*7);else{let first=date(monthStart(day));first.setMonth(first.getMonth()+Number(val));day=iso(first)}break
 case 'dayEvent':return newEvent({day:val})
 case 'newEvent':return newEvent()
 case 'slot':return newEvent({day:val,start:hour+':00'})
@@ -804,7 +811,8 @@ const hint=$('.find .tool:not(.advanced):not(.oriFind),.find kbd')
 if(hint)hint.outerHTML=query?tool('clear','x','Clear search'):'<kbd>/</kbd>' 
 })
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){if(modal)dismiss();else if(query)action('clear');else if(narrow)action('back')}
+if(Hub.shown())return
+if(e.key==='Escape'){if(delivery)finishDelivery();else if(modal)dismiss();else if(query)action('clear');else if(narrow)action('back')}
 if(modal&&e.key==='Tab'){
  const stops=[...panel.querySelectorAll('button,input,select,textarea,[tabindex="0"]')].filter(el=>el.getClientRects().length&&!el.disabled)
  if(stops.length&&e.shiftKey&&document.activeElement===stops[0]){e.preventDefault();stops.at(-1).focus()}
@@ -826,7 +834,7 @@ if(params.get('moment')==='thinking'){go('mail');detail=true}
 render()
 if(params.get('moment')==='find')oriFinder()
 if(params.get('moment')==='compose')compose()
-if(params.get('moment')==='receive')receive()
-if(params.get('moment')==='send')dispatch({id:serial++,out:true,recipient:person(0).email,who:0,subject:'A weekend in Kyoto',body:'Friday works for me! Shall we meet at the little tea shop?',label:2})
+if(params.get('moment')==='receive')queueMicrotask(()=>receive())
+if(params.get('moment')==='send')queueMicrotask(()=>dispatch({id:serial++,out:true,recipient:person(0).email,who:0,subject:'A weekend in Kyoto',body:'Friday works for me! Shall we meet at the little tea shop?',label:2}))
 if(params.get('moment')==='thinking')respond('Summarize this letter',true)
 

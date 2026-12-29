@@ -1,7 +1,7 @@
 // This worker is opt-in and confined to the prototype folder.
 const prefix='inkfold-client-'+self.registration.scope
-const cacheName=prefix+'-v1'
-const files=['index.html','style.css','workspace.css','icons.js','client.js','workspace.js','courier.js','ori-search.js','access.js','manifest.webmanifest']
+const cacheName=prefix+'-v2'
+const files=['index.html','style.css','workspace.css','icons.js','client.js','console.css','console.js','bridge.js','workspace.js','courier.js','ori-search.js','access.js','manifest.webmanifest']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const store=await caches.open(cacheName)
  const list=await fetch('offline-assets.json',{cache:'no-cache'}).then(r=>r.json())

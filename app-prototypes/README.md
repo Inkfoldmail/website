@@ -1,48 +1,48 @@
-# Inkfoldmail client prototypes
+# Inkfoldmail · Animated client and server review
 
-Explore a self-hosted mailbox from six browser layouts. This is a design prototype with sample data. **Use the demo identity and codes only.** The client never sends a password, verifies a server or delivers to an external address.
+[Open the demo](https://inkfoldmail.github.io/website/app-prototypes/) · [Explore all 133 screens](https://inkfoldmail.github.io/website/app-prototypes/review.html) · [Open the admin console](https://inkfoldmail.github.io/website/app-prototypes/review.html?screen=overview) · [View screenshots](screenshots#readme)
 
-![Inkfoldmail sign-in](screenshots/screens/web/web-light-login.jpg)
+![Hana’s letter from Kyoto](screenshots/current/light-inbox.jpg)
 
-## Open the client
+**Use fictional data only.** The demo runs in your browser. It cannot deliver mail outside the sample installation.
 
-Clone or download this repository, keep the folder together and open [index.html](index.html) in a browser. No build step is needed. Use **Explore the sample inbox** for immediate access. Use Settings → Platform to switch layouts and Settings → Night mode to change themes.
+## Offline review
 
-To try onboarding, sign in as `jamie.rivera` with the prefilled sample password. Enter `246810` on the second screen. To register, choose **Create account**, use a new mailbox name, enter invitation `INKFOLD` and verify with `135790`. The recovery example uses `884422`. **Change** on the first screen opens the server configuration.
+Download and open [Inkfoldmail-review.html](release/Inkfoldmail-review.html) for the interactive screen picker. Choose a destination from the top bar, a platform and a theme. The arrow buttons move through the 133 examples. Changing a review control starts that scene again with fresh data. Some entries are actions, dialogs or temporary states. The mobile layouts use an agenda for the main calendar and a separate month view.
 
-## Try these flows
+Open [Inkfoldmail.html](release/Inkfoldmail.html) for one uninterrupted walkthrough. The first view is the original Kyoto letter. The mobile opening view is the inbox list. The HTML files contain their assets and run offline in a modern browser. If a file opens in a preview pane without scripting, download and open it in a browser.
 
-- **Find with Ori**. Use the sparkle icon beside Search mail. Try “Trip plans from Hana”, “Unread work emails today” or “Which messages have attachments?” Open any match or summarize the top results.
-- **Multiple mailboxes**. Use the arrow beside Inbox. Start in Personal and send a letter to `studio@example.com`, then switch to Studio. Try rules, signatures, a scheduled send or local body encryption.
-- **Security**. Open the pill under a sender to inspect the sample transport and authentication details. Settings → Account & security includes two-step verification, sessions, app passwords, server settings and sign-out.
-- **Calendar and contacts**. Respond to the invitation in “Launch timeline”. Schedule a repeating meeting, select a guest and send a sample invite. Import contacts from CSV or export a copy.
-- **Device handoff**. Serve this folder on localhost or HTTPS and open it in two tabs. Enable sharing on both under Devices & sync. Send a snapshot, then confirm the replacement in the other tab. Use sample data only. This replaces the receiving tab’s demo state.
+## Things to try
 
-## Screenshot gallery
+1. Choose **Add to calendar** on Hana’s letter. Save the proposed event and follow the link back to Calendar. Open Contacts, select Hana and write another letter.
+2. Use the picture in the upper right to open **Your workspace**. Open **Review the animations**. Watch the departure, arrival and Ori thinking. Change the paper friend or browse the seasonal scenes. The gear also opens Paper moments. The operating system’s reduced-motion setting takes priority. The phone layout has its theme switch in navigation.
+3. Open **Admin console** from the profile or settings menu. Review Installation, Domains & DNS, Storage, Security, Mail flow and Mail queue. Compare Jamie’s access with Claire’s domain through **Switch demo user**.
+4. As Jamie, add `studio.example` and run its demo check. Invite Alex, select that domain and accept on the member device. Confirm both boxes to open Alex’s separate workspace. Send to `hello+tag@inkfold.example`. Wait for the animation and use the recipient preview in Sent to follow the letter to Hana. Reply to return to Alex. This handoff is a review shortcut.
+5. In **My addresses**, request a receiving alias. Switch to Jamie and approve it in Addresses. Assign the new user in Administrators and switch back to verify the domain boundary.
+6. In Jamie’s Mail queue simulate an arrival while the vault disconnects. Reconnect the vault and open the target member’s inbox. Try device lock, link and recovery in Devices & keys.
+7. For a fresh registration, use the sample invitation `INKFOLD` and the displayed demo codes. Use fictional information only. Reload the standalone client to reset the walkthrough.
 
-Open [screenshots/index.html](screenshots/index.html) locally for theme comparison, enlargement and individual downloads. The links below open actual Chromium captures on GitHub.
+## Scope
 
-| Layout | Light | Dark | All images |
-| --- | --- | --- | --- |
-| Web | [Ori search](screenshots/screens/web/web-light-ori-results.jpg) | [Ori search](screenshots/screens/web/web-dark-ori-results.jpg) | [180 images](screenshots/screens/web) |
-| iOS | [Registration](screenshots/screens/ios/ios-light-registration.jpg) | [Registration](screenshots/screens/ios/ios-dark-registration.jpg) | [184 images](screenshots/screens/ios) |
-| Android | [Security details](screenshots/screens/android/android-light-mail-security.jpg) | [Security details](screenshots/screens/android/android-dark-mail-security.jpg) | [184 images](screenshots/screens/android) |
-| macOS | [Repeating event](screenshots/screens/macos/macos-light-recurrence.jpg) | [Repeating event](screenshots/screens/macos/macos-dark-recurrence.jpg) | [180 images](screenshots/screens/macos) |
-| Windows | [Server setup](screenshots/screens/windows/windows-light-protocols.jpg) | [Server setup](screenshots/screens/windows/windows-dark-protocols.jpg) | [180 images](screenshots/screens/windows) |
-| Linux | [Sealed letter](screenshots/screens/linux/linux-light-sealed.jpg) | [Sealed letter](screenshots/screens/linux/linux-dark-sealed.jpg) | [180 images](screenshots/screens/linux) |
+The mockup simulates a self-hosted installation in memory. It has no real DNS, login, SMTP, JMAP, server storage or external delivery. Any example identity can be selected for review. Other recipients produce a simulated Sent copy. The mail, contacts and calendar examples are local. Timed actions depend on keeping the demo open. The optional body-sealing example needs Web Crypto and uses demo keys within the same tab. It is independent of the proposed server’s encryption format. Ori searches locally. Its default writing and scheduling suggestions use sample logic. Optional browser AI depends on availability.
 
-## Start on a specific screen
+These are responsive browser simulations of Web, iOS, Android, macOS, Windows and Linux. Desktop alternatives and phone frames can be selected in the Web menu. The shared console adapts to the browser or review frame width. No signed native application or live backend has been deployed.
 
-Use a query such as `index.html?platform=ios&theme=dark&start=register`. With no query, the prototype opens sign-in. Use `?demo=1` to open the workspace directly.
+## Artwork, screenshots and source
 
-| Parameter | Supported values |
-| --- | --- |
-| `start` | `login`, `register`, `setup`, `recover` |
-| `platform` | `web`, `ios`, `android`, `macos`, `windows`, `linux` |
-| `view` | `mail`, `calendar`, `contacts` |
-| `theme` | `light`, `dark` |
-| `moment` | `find`, `compose`, `send`, `receive`, `thinking`, `quiet`, `free` |
+- [Watch the courier animation](https://inkfoldmail.github.io/website/product/delivery.mp4) or download [Ori.mp4](release/Ori.mp4). The animation source is in [courier.js](courier.js) and the original artwork and font notices are in [assets](assets).
+- The [screen index](screenshots#readme) pairs each of the 133 examples with light and dark JPGs. There are 130 web examples and three phone examples in each theme. Open `screenshots/index.html` locally for a searchable gallery. [Additional device captures](screenshots/devices) include delivery frames.
+- [Features](FEATURES.md) and [server integration notes](SERVER-NOTES.md) describe the demo boundaries. The earlier [standalone admin design](admin) and [previous screenshot gallery](screenshots/previous.html) remain available for comparison.
 
-The [feature review](FEATURES.md) explains what runs locally and what needs a server. Run `python tests/smoke.py` with Python Playwright and Chromium installed to exercise the core flows in all six layouts and both themes. The test intercepts local resources in an offline browser.
+## Build and check
 
-GitHub Pages publishes the separate [marketing website](../site/). This folder contains only the app demo, its local assets, tests and screenshots.
+Run the following commands inside this directory. Python 3 builds the demo and screen index. The interaction checks also need Python Playwright and Chromium.
+
+```sh
+python3 build.py
+python3 qa/gallery.py
+python3 tests/smoke.py
+python3 qa/end.py
+```
+
+Edit the source files alongside `index.html`. The picker uses `review.template.html`, `review.js` and the catalog in `build.py`. The build writes to `release/` and mirrors the HTML into `../site/app-prototypes/` for GitHub Pages.
