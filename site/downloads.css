@@ -1,0 +1,44 @@
+/* The artwork stays full size. Each group of file links sits outside its canvas. */
+:root{--file-wash:#ebeffa;--file-hover:#dce3f6;--file-rule:#2730581f}
+[data-theme=night]{--file-wash:#2a375f;--file-hover:#394c7d;--file-rule:#d8e0ff23}
+.chips a.jump-files,[data-theme=night] .chips a.jump-files{color:var(--paper);background:var(--ink);border:0;box-shadow:none}
+.asset-index,.asset-line,.asset-line>div{display:flex;align-items:center;flex-wrap:wrap}
+.asset-index{gap:.6rem}
+.asset-index a,.asset-line a,.profile a{display:inline-flex;align-items:center;justify-content:center;min-height:2.55rem;color:var(--ink);text-decoration:none;line-height:1.4;border-radius:2rem;padding:.35rem .84rem;background:var(--file-wash);font:inherit;font-size:.94rem}
+.asset-index a{background:var(--card);padding:.56rem 1.1rem;box-shadow:var(--sh-white)}
+.asset-index a:hover,.asset-line a:hover,.profile a:hover{background:var(--file-hover);text-decoration:underline;text-underline-offset:.25em}
+.asset-line a::before,.profile a::before,.jump-files::before{content:"";display:inline-block;width:1em;height:1em;flex:none;margin-right:.35em;vertical-align:-.15em;background:currentColor;mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgc3Ryb2tlPSdibGFjaycgc3Ryb2tlLXdpZHRoPScxLjknIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCc+PHBhdGggZD0nTTEyIDN2MTJtLTUtNSA1IDUgNS01TTQgMTZ2NGgxNnYtNCcvPjwvc3ZnPg==) center/contain no-repeat}
+.asset-files{width:100%;min-width:0;padding-top:1rem;font-family:var(--body);margin-top:auto}
+.asset-line{justify-content:space-between;gap:.35rem .6rem;border-top:1px solid var(--file-rule);padding:.65rem 0}
+.asset-line:last-child{padding-bottom:0}
+.asset-line span{font-size:.95rem;color:var(--soft)}
+.asset-line>div{justify-content:center;gap:.38rem}
+.asset-line>div:only-child{margin-inline:auto}
+.with-files,.asset-card{display:flex;min-width:0;flex-direction:column}
+.with-files>*{flex-shrink:0}
+.with-files>.asset-files{padding-inline:.5rem}
+.year-tile.with-files>.asset-files{padding:1rem clamp(1rem,4cqw,1.5rem) 1.25rem}
+.with-files .year-info{padding-bottom:.15rem}
+.adgrid .asset-files{max-width:28rem;padding-top:.25rem}
+.adgrid .asset-line{justify-content:center}
+.asset-section>.asset-files{max-width:35rem;margin-inline:auto}
+.asset-card{padding:clamp(1.05rem,2vw,1.6rem);text-align:center}
+.asset-card h3,.profile h3{font:var(--weight) 1.45rem/1.5 var(--display);margin:1rem 0 0}
+.logo-sample{background:#eef2fb;padding:1.5rem 1rem;border-radius:1.1rem}
+.logo-sample.dark{background:#15203d}
+.logo-sample img{display:block;margin:auto;width:100%;max-width:25rem;aspect-ratio:1450/380}
+.mobile-card>img{width:min(48%,8.25rem);height:auto;aspect-ratio:1;align-self:center;border-radius:22%;box-shadow:0 .75rem 1.6rem -.75rem #151a4840}
+.profile-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.25rem)}
+.profile{display:flex;align-items:center;min-width:0;text-align:center;flex-direction:column;padding:1.2rem .6rem}
+.profile img{display:block;width:min(79%,9rem);aspect-ratio:1;border-radius:50%}
+.profile h3{font-size:1.14rem;margin:.75rem 0}
+.profile a{margin-top:auto}
+.wide-card video,.wide-card img{width:100%;height:auto;border-radius:1rem;display:block}
+.wide-card video{aspect-ratio:2}
+.wide-card img{aspect-ratio:2.5}
+[data-font=phitradesign] :is(.asset-index,.asset-line,.profile a){-webkit-text-stroke:.016em}
+@media(max-width:1100px){.asset-card .asset-line{flex-direction:column}.profile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.asset-section>.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.asset-card .asset-line a{padding-inline:.65rem}.asset-card .asset-line>div{gap:.32rem}.asset-line a{min-height:2.75rem}}
+@media(max-width:760px){.asset-section>.g3{grid-template-columns:1fr}.asset-card .asset-line{flex-direction:row}.asset-index a{font-size:.91rem;padding-inline:.8rem}}
+@media(max-width:590px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-line a{padding-inline:.7rem}.asset-line>div{gap:.28rem}.asset-line span{font-size:.9rem}}
+@media(max-width:395px){.asset-line,.asset-card .asset-line{flex-direction:column;align-items:center}}

@@ -1,21 +1,52 @@
 # inkfoldmail
 
-A static website and brand kit for private email at home. The three pages share a day and night theme, handwritten type and animated paper illustrations.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="site/downloads/banners/readme-night.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="site/downloads/banners/readme-day.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/downloads/banners/readme-night.gif">
+  <img src="site/downloads/banners/readme-day.gif" width="1200" alt="Tsuru, a folded paper crane, carries Ori the letter across a mountain lake.">
+</picture>
 
-- [Website](https://inkfoldmail.github.io/website/)
-- [Brand book](https://inkfoldmail.github.io/website/brand.html)
-- [Marketing gallery](https://inkfoldmail.github.io/website/marketing.html)
+The website and artwork for [inkfoldmail](https://github.com/Inkfoldmail/inkfoldmail), private email for your household.
 
-Open `site/index.html`, `site/brand.html` or `site/marketing.html` directly. No build or network dependency is required. GitHub Pages publishes the `site/` directory on each push to `main`.
+**[Visit the website](https://inkfoldmail.github.io/website/) · [Brand book](https://inkfoldmail.github.io/website/brand.html#downloads) · [Marketing gallery](https://inkfoldmail.github.io/website/marketing.html#downloads)**
 
-Use the moon or sun at the top to switch themes. The Type section in the brand book lets you compare eight type options. Each page follows your device until you choose a theme. Append `?theme=night` or `?theme=day` to preview one without changing your preference.
+## Download artwork
 
-## Assets
+Open **Downloads** in either gallery to jump to a collection. Select a format under any design to save it individually.
 
-The [brand book](https://inkfoldmail.github.io/website/brand.html#icons) and [marketing gallery](https://inkfoldmail.github.io/website/marketing.html#icons) offer individual downloads of the lock, house and moon. The transparent 512 × 512 PNGs and six-second looping WebPs are in `site/icons/`. The previews share the homepage drawing functions in `site/paper.js`.
+| Collection | Files |
+| --- | --- |
+| [Logos](site/downloads/logos) | Mist, Light and Dark icons, horizontal and stacked wordmarks, animated SVGs, WebPs and still PNGs |
+| [Mobile icons](site/downloads/mobile) | Square PNGs at 1024, 512, 192 and 180 px, plus separate Android adaptive layers at 432 px |
+| [GitHub profile pictures](site/downloads/profiles) | 800 px square PNGs with room for a circular crop |
+| [Characters](site/downloads/characters) and [paper icons](site/icons) | Transparent WebP loops and PNGs |
+| [Illustrations](site/downloads/illustrations) | Mail delivery, the four seasons and the website hero in MP4 and PNG |
+| [Campaigns](site/downloads/campaigns) and [postcards](site/downloads/postcards) | MP4 and PNG exports at the advertised dimensions |
+| [Patterns](site/downloads/patterns) | Animated SVGs and PNGs |
+| [README banners](site/downloads/banners) | Day and night GIFs and PNGs |
+| [Avatars](site/season/loops) | Animated WebPs. The galleries can also save the current frame as a PNG. |
 
-- `site/season.js` draws four scenes and eight avatars. The galleries in both kits let you download each avatar as a PNG or an animated WebP. The six-second loops are also in `site/season/loops/`.
-- `site/paper.js` draws Ori and the original characters. The flight animation uses `site/flight.css` and `site/flight.js`.
-- Font credits and license notes are in `site/fonts/`. The default is Phitradesign Handwritten Thin.
+The README animation follows the reader’s theme and includes still alternatives for reduced motion. The website uses the same crane and letter, with a pause button that also controls the three privacy icons.
 
-The GitHub links open the [mail server repository](https://github.com/Inkfoldmail/inkfoldmail). The pause button in the hero also controls the animated lock, house and moon in the privacy section.
+## Run locally
+
+Open `site/index.html`, `site/brand.html` or `site/marketing.html` in a browser. The static site needs no build step. GitHub Pages publishes `site/` on each push to `main`.
+
+Use the moon or sun at the top to switch themes. Append `?theme=night` or `?theme=day` to preview a theme without changing your saved preference. The brand book includes eight type samples. Font credits and license notes are in [site/fonts](site/fonts).
+
+## Rebuild the exports
+
+The original drawing functions live in `site/paper.js` and `site/season.js`. To render the download collections again, use Node.js, FFmpeg with WebP and H.264 support, and the canvas package. You can pass one collection or several.
+
+```sh
+npm install --no-save --no-package-lock @napi-rs/canvas@1.2.1
+node tools/render.cjs art logos banners ads postcards
+```
+
+To create portable copies with every downloadable file embedded, use Python 3. These copies are large, so keep them outside the published directory.
+
+```sh
+python3 tools/standalone.py brand inkfoldmail-brand.html
+python3 tools/standalone.py marketing inkfoldmail-marketing.html
+```
