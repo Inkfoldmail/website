@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkfoldmail Admin · Screen review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f8;color:#202943;font:15px/1.45 system-ui,sans-serif}header{display:flex;align-items:center;gap:13px;padding:17px 3%;background:#fff;border-bottom:1px solid #dce1f1}header img{width:42px}b{font-size:19px;letter-spacing:-.75px}header span{color:#62708e}header small{margin-left:auto}main{max-width:1790px;margin:auto;padding:19px 3%}
+nav,section,.bar,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap}section{margin:20px 0;gap:12px}.bar{margin-left:auto;background:#e1e5f2;padding:4px;border-radius:11px}button,a,select{font:inherit;font-weight:500;cursor:pointer;color:#485676;background:none;border:0;border-radius:8px;padding:8px 14px;text-decoration:none}button:hover,a:hover{background:#ffffff96}nav button[aria-pressed=true]{background:#5851cd;color:#fff}.bar button[aria-pressed=true],select{background:white;color:#222a43;box-shadow:0 1px 5px #18296112}
+select{min-width:230px;max-width:100%;padding:11px}article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}article.single{grid-template-columns:minmax(0,1fr)}figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;color:#505e78;align-items:center;font-size:14px;margin:0 0 6px}figcaption a{color:#5149c7;padding:4px 5px}.shot{cursor:zoom-in;width:100%;display:block;border-radius:12px;box-shadow:0 4px 18px #29326314;outline:1px solid #1227500d}
+.phone figure{width:min(100%,412px);justify-self:center}article.phone{max-width:864px;margin:auto}
+footer{margin:20px 0;color:#62708e;font-size:14px;justify-content:space-between}dialog{overflow:auto;border:0;max-width:98vw;max-height:98dvh;padding:0;background:transparent}dialog img{display:block;cursor:zoom-out}dialog::backdrop{background:#111934ed}dialog button{position:fixed;right:16px;top:16px;border-radius:100px;background:#222844;color:#fff;box-shadow:0 3px 12px #0002}dialog button:hover{color:#101831;background:white}
+@media(max-width:830px){.bar{margin-left:0}article{grid-template-columns:minmax(0,1fr)}nav{gap:3px}button{padding:8px 10px}header small{display:none}section{margin:12px 0}header{padding-block:11px}main{padding-top:12px}}
+</style>
+<header><img src="../../assets/ori.svg" alt=""><b>Inkfoldmail Admin</b><span>Screen review</span><small>88 Chromium captures</small></header>
+<main>
+<nav aria-label="Platform"></nav>
+<section>
+<select aria-label="Screen"></select>
+<button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button>
+<div class="bar" aria-label="Theme"><button>Compare</button><button>Light</button><button>Dark</button></div></section>
+<article></article>
+<footer><span id="info"></span><span>Open any screenshot to see it at full size.</span></footer>
+</main>
+<dialog><button>Close ×</button><img alt=""></dialog>
+<script>
+const names={"overview": "Server overview", "users": "Users", "invite": "Invite a user", "mailbox": "Manage a mailbox", "suspend": "Suspend a user", "domains": "Domains", "add-domain": "Add domain", "domain": "Manage a domain", "dns": "DNS verification", "dmarc": "Edit DMARC policy", "record": "Add a DNS record", "storage": "Storage", "capacity": "Storage settings", "cleanup": "Reclaim space", "security": "Security", "policy": "Require two-step verification", "sessions": "Revoke a session", "log": "Activity log", "settings": "Settings", "server": "Server status", "alerts": "Needs attention", "search": "Search console"}, files={"desktop-light-overview": "desktop-light-overview.jpg", "desktop-light-users": "desktop-light-users.jpg", "desktop-light-invite": "desktop-light-invite.jpg", "desktop-light-mailbox": "desktop-light-mailbox.jpg", "desktop-light-suspend": "desktop-light-suspend.jpg", "desktop-light-domains": "desktop-light-domains.jpg", "desktop-light-add-domain": "desktop-light-add-domain.jpg", "desktop-light-domain": "desktop-light-domain.jpg", "desktop-light-dns": "desktop-light-dns.jpg", "desktop-light-dmarc": "desktop-light-dmarc.jpg", "desktop-light-record": "desktop-light-record.jpg", "desktop-light-storage": "desktop-light-storage.jpg", "desktop-light-capacity": "desktop-light-capacity.jpg", "desktop-light-cleanup": "desktop-light-cleanup.jpg", "desktop-light-security": "desktop-light-security.jpg", "desktop-light-policy": "desktop-light-policy.jpg", "desktop-light-sessions": "desktop-light-sessions.jpg", "desktop-light-log": "desktop-light-log.jpg", "desktop-light-settings": "desktop-light-settings.jpg", "desktop-light-server": "desktop-light-server.jpg", "desktop-light-alerts": "desktop-light-alerts.jpg", "desktop-light-search": "desktop-light-search.jpg", "desktop-dark-overview": "desktop-dark-overview.jpg", "desktop-dark-users": "desktop-dark-users.jpg", "desktop-dark-invite": "desktop-dark-invite.jpg", "desktop-dark-mailbox": "desktop-dark-mailbox.jpg", "desktop-dark-suspend": "desktop-dark-suspend.jpg", "desktop-dark-domains": "desktop-dark-domains.jpg", "desktop-dark-add-domain": "desktop-dark-add-domain.jpg", "desktop-dark-domain": "desktop-dark-domain.jpg", "desktop-dark-dns": "desktop-dark-dns.jpg", "desktop-dark-dmarc": "desktop-dark-dmarc.jpg", "desktop-dark-record": "desktop-dark-record.jpg", "desktop-dark-storage": "desktop-dark-storage.jpg", "desktop-dark-capacity": "desktop-dark-capacity.jpg", "desktop-dark-cleanup": "desktop-dark-cleanup.jpg", "desktop-dark-security": "desktop-dark-security.jpg", "desktop-dark-policy": "desktop-dark-policy.jpg", "desktop-dark-sessions": "desktop-dark-sessions.jpg", "desktop-dark-log": "desktop-dark-log.jpg", "desktop-dark-settings": "desktop-dark-settings.jpg", "desktop-dark-server": "desktop-dark-server.jpg", "desktop-dark-alerts": "desktop-dark-alerts.jpg", "desktop-dark-search": "desktop-dark-search.jpg", "mobile-light-overview": "mobile-light-overview.jpg", "mobile-light-users": "mobile-light-users.jpg", "mobile-light-invite": "mobile-light-invite.jpg", "mobile-light-mailbox": "mobile-light-mailbox.jpg", "mobile-light-suspend": "mobile-light-suspend.jpg", "mobile-light-domains": "mobile-light-domains.jpg", "mobile-light-add-domain": "mobile-light-add-domain.jpg", "mobile-light-domain": "mobile-light-domain.jpg", "mobile-light-dns": "mobile-light-dns.jpg", "mobile-light-dmarc": "mobile-light-dmarc.jpg", "mobile-light-record": "mobile-light-record.jpg", "mobile-light-storage": "mobile-light-storage.jpg", "mobile-light-capacity": "mobile-light-capacity.jpg", "mobile-light-cleanup": "mobile-light-cleanup.jpg", "mobile-light-security": "mobile-light-security.jpg", "mobile-light-policy": "mobile-light-policy.jpg", "mobile-light-sessions": "mobile-light-sessions.jpg", "mobile-light-log": "mobile-light-log.jpg", "mobile-light-settings": "mobile-light-settings.jpg", "mobile-light-server": "mobile-light-server.jpg", "mobile-light-alerts": "mobile-light-alerts.jpg", "mobile-light-search": "mobile-light-search.jpg", "mobile-dark-overview": "mobile-dark-overview.jpg", "mobile-dark-users": "mobile-dark-users.jpg", "mobile-dark-invite": "mobile-dark-invite.jpg", "mobile-dark-mailbox": "mobile-dark-mailbox.jpg", "mobile-dark-suspend": "mobile-dark-suspend.jpg", "mobile-dark-domains": "mobile-dark-domains.jpg", "mobile-dark-add-domain": "mobile-dark-add-domain.jpg", "mobile-dark-domain": "mobile-dark-domain.jpg", "mobile-dark-dns": "mobile-dark-dns.jpg", "mobile-dark-dmarc": "mobile-dark-dmarc.jpg", "mobile-dark-record": "mobile-dark-record.jpg", "mobile-dark-storage": "mobile-dark-storage.jpg", "mobile-dark-capacity": "mobile-dark-capacity.jpg", "mobile-dark-cleanup": "mobile-dark-cleanup.jpg", "mobile-dark-security": "mobile-dark-security.jpg", "mobile-dark-policy": "mobile-dark-policy.jpg", "mobile-dark-sessions": "mobile-dark-sessions.jpg", "mobile-dark-log": "mobile-dark-log.jpg", "mobile-dark-settings": "mobile-dark-settings.jpg", "mobile-dark-server": "mobile-dark-server.jpg", "mobile-dark-alerts": "mobile-dark-alerts.jpg", "mobile-dark-search": "mobile-dark-search.jpg"}, sizes={"desktop": ["Desktop", 1440, 1140], "mobile": ["Mobile", 390, 844]};
+const $=s=>document.querySelector(s),drop=$('select'),grid=$('article'),zoom=$('dialog')
+let os='desktop', mode='Compare'
+for (const [id,[title]] of Object.entries(sizes)){
+ const b=document.createElement('button');b.textContent=title;b.dataset.id=id;b.onclick=()=>switchApp(id);$('nav').append(b)
+}
+function switchApp(id){
+ const last=drop.value;os=id;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===os))
+ drop.replaceChildren()
+ for(const [key,name] of Object.entries(names))if(files[os+'-light-'+key])drop.add(new Option(name,key,false,key===last))
+ paint()
+}
+function paint(){
+ const key=drop.value, [plat,w,h]=sizes[os]
+ grid.replaceChildren();grid.className=(mode==='Compare'?'':'single ')+(w<550?'phone':'')
+ for (const th of mode==='Compare'?['Light','Dark']:[mode]){
+   const id=os+'-'+th.toLowerCase()+'-'+key,src=files[id],fig=document.createElement('figure')
+   fig.innerHTML='<figcaption><span></span><a>Download ↓</a></figcaption><img class="shot" tabindex="0" role="button">'
+   const a=fig.querySelector('a'),pic=fig.querySelector('img');a.download=id+'.jpg';a.href=src
+   fig.querySelector('span').textContent=th+' · '+w+' px wide';pic.alt=[plat,names[key],th].join(' · ');pic.src=src
+   pic.onclick=()=>{const full=zoom.querySelector('img');full.src=src;full.alt=pic.alt;zoom.showModal();zoom.scrollTo(0,0)}
+   pic.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pic.click()}}
+   grid.append(fig)
+ }
+ document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===mode))
+ $('#info').textContent=plat+' · Screen '+(drop.selectedIndex+1)+' of '+drop.options.length+' · Offline prototype'
+}
+zoom.onclick=()=>zoom.close()
+for(const el of document.querySelectorAll('.bar button'))el.onclick=()=>{mode=el.textContent;paint()}
+drop.onchange=paint
+function step(n){drop.selectedIndex=(drop.selectedIndex+n+drop.length)%drop.length;paint()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+switchApp('desktop')
+</script></html>
