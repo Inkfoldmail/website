@@ -13,6 +13,21 @@ screens={
     'dns':('DNS verification','dns'),
     'dmarc':('Edit DMARC policy','dns','record:33'),
     'record':('Add a DNS record','dns','newRecord'),
+    'aliases':('Aliases across domains','aliases'),
+    'alias-editor':('Edit alias','aliases','route:52'),
+    'forwarding':('Forwarding rules','forwarding'),
+    'forward-editor':('Edit forwarding','forwarding','route:61'),
+    'queue':('Mail queues','queue'),
+    'queue-item':('Retry a message','queue','message:4812'),
+    'delivery':('Delivery logs','delivery'),
+    'trace':('Delivery history','queue','retry:4812','go:delivery','message:4812'),
+    'quarantine':('Spam quarantine','quarantine'),
+    'review':('Inspect flagged mail','quarantine','message:4807'),
+    'release':('Release confirmation','quarantine','message:4805','release:4805'),
+    'health':('Server health','health'),
+    'service':('Service check','health','service:0'),
+    'domain-users':('Second domain · users','users'),
+    'domain-queue':('Second domain · queue','queue'),
     'storage':('Storage','storage'),
     'capacity':('Storage settings','storage','capacity'),
     'cleanup':('Reclaim space','storage','cleanup'),
@@ -29,26 +44,22 @@ sizes={'desktop':['Desktop',1440,1140],'mobile':['Mobile',390,844]}
 dest=base/'screenshots'
 def prepare(p):
     p.add_style_tag(content='*{animation:none!important;transition:none!important;caret-color:transparent!important}')
-    # Keep the real static video poster for deterministic snapshots.
-    p.evaluate("""() => new MutationObserver(()=>document.querySelectorAll('video[autoplay]').forEach(v=>{
-      v.autoplay=false;v.pause();v.preload='none';v.removeAttribute('src');v.load()
-    })).observe(document.body,{childList:true,subtree:true})""")
-
 def display(p,screen,dark):
     name,section,*commands=screens[screen]
-    return p.evaluate("""async ([section,night,commands])=>{
+    return p.evaluate("""async ([section,night,commands,scoped])=>{
       closePanel();clearTimeout(toastTimer);$('#toast').textContent='';data=defaults()
-      view=section;dark=night;dnsId=3;menu=false;page=1;filter=query=logFilter='';sort='name';range='7'
+      view=section;dark=night;scopeId=scoped?2:0;dnsId=scopeId||3;autoHealth=false;mailFilter=mailQuery='';menu=false;page=1;filter=query=logFilter='';sort='name';range='7'
       render();window.scrollTo(0,0)
       for(const a of commands)act(a)
+      clearTimeout(toastTimer);$('#toast').textContent=''
       await Promise.all(Array.from(document.images,im=>im.decode()))
       await document.fonts.ready
-      const issues=[...document.querySelectorAll('html, .card,.metric,.task,.modalBody,.domainRow,dialog,.controls,.heading,.setting,.parts,footer,.navRow,.box,.cardHead,.quota,.protocol,.legend')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2)
+      const issues=[...document.querySelectorAll('html, .card,.metric,.task,.modalBody,.domainRow,dialog,.controls,.heading,.setting,.parts,footer,.navRow,.box,.cardHead,.quota,.protocol,.legend,.routeRow,.flowRow,.flowMetrics button,.monitorLine,.checkLine,.spark')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2)
       // Endpoint labels center on the first and last data points in the chart padding.
       const xs=[...document.querySelectorAll('.axis span')].map(el=>el.getBoundingClientRect()).filter(r=>r.width)
       if(xs.some((r,i)=>i && xs[i-1].right>r.left))issues.push($('.axis'))
       return issues.map(e=>[e.className||e.tagName,e.scrollWidth-e.clientWidth,e.textContent.slice(0,22)])
-    }""",[section,dark,commands])
+    }""",[section,dark,commands,screen in ('domain-users','domain-queue')])
 
 def capture():
     dest.mkdir(exist_ok=True)
@@ -63,7 +74,7 @@ def capture():
                     assert not display(p,screen,theme=='dark'),(screen,theme)
                     key=f'{device}-{theme}-{screen}'
                     files[key]=key+'.jpg'
-                    p.wait_for_timeout(90)
+                    p.wait_for_timeout(35)
                     p.screenshot(path=dest/files[key],type='jpeg',quality=92,full_page=len(screens[screen])==2)
                     assert not p.errors,p.errors
                 print('Captured',device,theme,flush=True)

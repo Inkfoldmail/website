@@ -10,7 +10,7 @@ select{min-width:230px;max-width:100%;padding:11px}article{display:grid;grid-tem
 footer{margin:20px 0;color:#62708e;font-size:14px;justify-content:space-between}dialog{overflow:auto;border:0;max-width:98vw;max-height:98dvh;padding:0;background:transparent}dialog img{display:block;cursor:zoom-out}dialog::backdrop{background:#111934ed}dialog button{position:fixed;right:16px;top:16px;border-radius:100px;background:#222844;color:#fff;box-shadow:0 3px 12px #0002}dialog button:hover{color:#101831;background:white}
 @media(max-width:830px){.bar{margin-left:0}article{grid-template-columns:minmax(0,1fr)}nav{gap:3px}button{padding:8px 10px}header small{display:none}section{margin:12px 0}header{padding-block:11px}main{padding-top:12px}}
 </style>
-<header><img src="../../assets/ori.svg" alt=""><b>Inkfoldmail Admin</b><span>Screen review</span><small>__COUNT__ Chromium captures</small></header>
+<header><img src="../../assets/mark.svg" alt=""><b>Inkfoldmail Admin</b><span>Screen review</span><small>__COUNT__ Chromium captures</small></header>
 <main>
 <nav aria-label="Platform"></nav>
 <section>
