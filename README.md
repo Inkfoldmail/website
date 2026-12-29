@@ -12,6 +12,8 @@ Use the moon or sun at the top to switch themes. The Type section in the brand b
 
 ## Assets
 
+The [brand book](https://inkfoldmail.github.io/website/brand.html#icons) and [marketing gallery](https://inkfoldmail.github.io/website/marketing.html#icons) offer individual downloads of the lock, house and moon. The transparent 512 × 512 PNGs and six-second looping WebPs are in `site/icons/`. The previews share the homepage drawing functions in `site/paper.js`.
+
 - `site/season.js` draws four scenes and eight avatars. The galleries in both kits let you download each avatar as a PNG or an animated WebP. The six-second loops are also in `site/season/loops/`.
 - `site/paper.js` draws Ori and the original characters. The flight animation uses `site/flight.css` and `site/flight.js`.
 - Font credits and license notes are in `site/fonts/`. The default is Phitradesign Handwritten Thin.

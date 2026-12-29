@@ -132,7 +132,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <link rel="stylesheet" href="studio.css">
 <meta name="theme-color" content="#e7edfa"><script src="theme.js"></script><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="theme.css"></head><body class="marketing"><div class="page"><header class="galleryhead"><button type="button" class="theme-switch" data-theme-switch aria-label="Night mode" aria-pressed="false" title="Switch to night mode">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
-</button><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><h1 class="mincho">A letter from <em>home.</em></h1><p>A year of letters from inkfoldmail</p></header><nav class="chips" aria-label="Gallery"><a href="#seasons">Seasons</a><a href="#avatars">Avatars</a><a href="#ads">Campaigns</a></nav><section class="sec year-gallery" id="seasons">
+</button><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><h1 class="mincho">A letter from <em>home.</em></h1><p>A year of letters from inkfoldmail</p></header><nav class="chips" aria-label="Gallery"><a href="#seasons">Seasons</a><a href="#avatars">Avatars</a><a href="#icons">Icons</a><a href="#ads">Campaigns</a></nav><section class="sec year-gallery" id="seasons">
 <button class="year-control" type="button" disabled aria-controls="seasons-grid">Pause motion</button>
 <h2 class="mincho">Postcards from Ori</h2><p class="lead">Four square posts for a year of letters. Each one loops in six seconds.</p>
 <div class="year-grid " id="seasons-grid"><article class="year-tile"><canvas data-season="spring" width="900" height="600" role="img" aria-label="Ori sails beneath the cherry trees in a folded paper boat."></canvas><div class="year-copy" style="--tint:#fff3f6;--shade:#44304b"><h3>A little hello goes a long way.</h3><span class="lk"><img src="motion/still.svg" alt=""><span class="word">inkfoldmail</span></span></div></article>
@@ -166,7 +166,44 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <div class="saves"><button data-png type="button" disabled aria-label="Save Ori in amber as PNG">PNG</button><a href="season/loops/ori-autumn.webp" download="inkfoldmail-ori-autumn.webp" aria-label="Save Ori in amber as animated WebP">Animated</a></div></article><article class="year-tile face">
 <canvas data-season="ori-winter" width="448" height="448" role="img" aria-label="Ori with a crescent moon and stars"></canvas>
 <h3>Ori by moonlight</h3>
-<div class="saves"><button data-png type="button" disabled aria-label="Save Ori by moonlight as PNG">PNG</button><a href="season/loops/ori-winter.webp" download="inkfoldmail-ori-winter.webp" aria-label="Save Ori by moonlight as animated WebP">Animated</a></div></article></div></section><section class="sec" id="ads"><h2 class="mincho">The original campaign</h2><p class="lead">Ori carries the same promise across five sizes, from a phone screen to a banner.</p>
+<div class="saves"><button data-png type="button" disabled aria-label="Save Ori by moonlight as PNG">PNG</button><a href="season/loops/ori-winter.webp" download="inkfoldmail-ori-winter.webp" aria-label="Save Ori by moonlight as animated WebP">Animated</a></div></article></div></section>
+<section class="sec year-gallery" id="icons">
+<button class="year-control" type="button" disabled aria-controls="icons-grid">Pause motion</button>
+<h2 class="mincho">Paper icons</h2>
+<p class="lead">Download the lock, house or moon as a six-second loop or a still image. Both formats have a transparent background and measure 512 × 512 pixels.</p>
+<div class="year-grid" id="icons-grid">
+<article class="year-tile paper-card">
+<div class="icon-preview">
+<img src="icons/inkfoldmail-lock.png" width="512" height="512" alt="">
+<canvas data-season="padlock" width="384" height="384" role="img" aria-label="A lilac paper padlock clicks shut and catches the light."></canvas>
+</div>
+<h3>Sealed on arrival</h3>
+<div class="saves">
+<a href="icons/inkfoldmail-lock.webp" download="inkfoldmail-lock.webp" aria-label="Download the animated lock as WebP">Animated WebP</a>
+<a href="icons/inkfoldmail-lock.png" download="inkfoldmail-lock.png" aria-label="Download the lock as a still PNG">Still PNG</a>
+</div></article>
+<article class="year-tile paper-card">
+<div class="icon-preview">
+<img src="icons/inkfoldmail-house.png" width="512" height="512" alt="">
+<canvas data-season="cottage" width="384" height="384" role="img" aria-label="Ori flies home and the window lights up."></canvas>
+</div>
+<h3>Kept at home</h3>
+<div class="saves">
+<a href="icons/inkfoldmail-house.webp" download="inkfoldmail-house.webp" aria-label="Download the animated house as WebP">Animated WebP</a>
+<a href="icons/inkfoldmail-house.png" download="inkfoldmail-house.png" aria-label="Download the house as a still PNG">Still PNG</a>
+</div></article>
+<article class="year-tile paper-card">
+<div class="icon-preview">
+<img src="icons/inkfoldmail-moon.png" width="512" height="512" alt="">
+<canvas data-season="crescent" width="384" height="384" role="img" aria-label="Folded stars twinkle beside a golden crescent."></canvas>
+</div>
+<h3>Quiet by design</h3>
+<div class="saves">
+<a href="icons/inkfoldmail-moon.webp" download="inkfoldmail-moon.webp" aria-label="Download the animated moon as WebP">Animated WebP</a>
+<a href="icons/inkfoldmail-moon.png" download="inkfoldmail-moon.png" aria-label="Download the moon as a still PNG">Still PNG</a>
+</div></article>
+</div></section>
+<section class="sec" id="ads"><h2 class="mincho">The original campaign</h2><p class="lead">Ori carries the same promise across five sizes, from a phone screen to a banner.</p>
 <div class="adgrid"><figure class="a-sq"><div class="ad sq"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Mail that only<br>you can open.</p><p class="s">Private email for your household.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><a class="cta" href="https://github.com/Inkfoldmail/inkfoldmail">View on GitHub</a></div></div><figcaption>Square · 1080 × 1080</figcaption></figure><figure class="a-st"><div class="ad st"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Sleep well.</p><p class="s">No ads. No tracking. Just your letters, sealed with your key.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how it works</span></div></div><figcaption>Story · 1080 × 1920</figcaption></figure><figure class="a-ls"><div class="ad ls"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Sealed before<br>it’s stored.</p><p class="s">Every letter is sealed with your key as soon as it arrives.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><a class="cta" href="https://github.com/Inkfoldmail/inkfoldmail">View on GitHub</a></div></div><figcaption>Landscape · 1200 × 628</figcaption></figure><figure class="a-rc"><div class="ad rc"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Your mail lives<br>at your place.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how</span></div></div><figcaption>Rectangle · 300 × 250</figcaption></figure><figure class="a-lb"><div class="ad lb"><div class="in"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><p class="h mincho">Private mail you host yourself.</p><img class="letter" src="motion/ori.svg" alt="Ori, the smiling letter"><span class="cta">See how</span></div></div><figcaption>Leaderboard · 728 × 90</figcaption></figure></div></section><footer class="foot"><span class="lk"><img class="lk-i" src="mark.svg" alt=""><span class="word">inkfoldmail</span></span><span>Mist edition · Textured paper</span></footer></div><script>(function(){
 document.querySelectorAll('[data-replay]').forEach(function(b){b.addEventListener('click',function(){var st=document.querySelector(b.getAttribute('data-replay'));if(!st)return;var s=st.querySelector('svg'),c=s.cloneNode(true);s.parentNode.replaceChild(c,s);});});
 document.querySelectorAll('.stage').forEach(function(st){function go(){var s=st.querySelector('svg'),c=s.cloneNode(true);s.parentNode.replaceChild(c,s);}st.addEventListener('click',go);st.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
@@ -174,4 +211,4 @@ document.querySelectorAll('[data-hex]').forEach(function(b){b.addEventListener('
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(h).then(done,done);}else{done();}});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'160px'});document.querySelectorAll('.anim').forEach(function(el){io.observe(el);});}
 })();</script><script src="flight.js"></script>
-<script src="paper.js"></script><div id="season-library" hidden><img data-source="mochi" src="season/mochi.webp" alt=""><img data-source="pip" src="season/pip.webp" alt=""><img data-source="maple" src="season/maple.webp" alt=""><img data-source="luna" src="season/luna.webp" alt=""><img data-source="spring" src="season/spring.webp" alt=""><img data-source="summer" src="season/summer.webp" alt=""><img data-source="autumn" src="season/autumn.webp" alt=""><img data-source="winter" src="season/winter.webp" alt=""><img data-source="boat" src="season/boat.webp" alt=""><img data-source="balloon" src="season/balloon.webp" alt=""><img data-source="leaf" src="season/leaf.webp" alt=""><img data-source="sakura" src="season/sakura.webp" alt=""><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="tsuru" src="art/tsuru.webp" alt=""></div><script src="season.js"></script><script src="gallery.js"></script></body></html>
+<script src="paper.js"></script><div id="season-library" hidden><img data-source="padlock" src="art/padlock.webp" alt=""><img data-source="kura" src="art/kura.webp" alt=""><img data-source="crescent" src="art/crescent.webp" alt=""><img data-source="mochi" src="season/mochi.webp" alt=""><img data-source="pip" src="season/pip.webp" alt=""><img data-source="maple" src="season/maple.webp" alt=""><img data-source="luna" src="season/luna.webp" alt=""><img data-source="spring" src="season/spring.webp" alt=""><img data-source="summer" src="season/summer.webp" alt=""><img data-source="autumn" src="season/autumn.webp" alt=""><img data-source="winter" src="season/winter.webp" alt=""><img data-source="boat" src="season/boat.webp" alt=""><img data-source="balloon" src="season/balloon.webp" alt=""><img data-source="leaf" src="season/leaf.webp" alt=""><img data-source="sakura" src="season/sakura.webp" alt=""><img data-source="letter" src="motion/letter.webp" alt=""><img data-source="tsuru" src="art/tsuru.webp" alt=""></div><script src="season.js"></script><script src="gallery.js"></script></body></html>
