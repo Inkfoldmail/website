@@ -402,3 +402,46 @@ nav h3{margin:18px 14px 9px}
  .flowMetrics strong{font-size:17px}
  .flowMetrics button span{font-size:11px}
 }
+
+/* Role management and the scoped workspace */
+.accessOwner,.adminRow,.adminScope,.boundDomain,.accessBar{display:flex;align-items:center;gap:12px}
+.accessOwner{background:linear-gradient(118deg,var(--card),var(--pale));margin-bottom:var(--gap);gap:22px}
+.accessOwner .identity,.adminRow .identity{flex:1;min-width:0}
+.accessOwner .identity img{width:44px;height:44px}
+.accessOwner>div{min-width:0;flex:1}
+.accessOwner>div small{margin-top:5px}
+.adminRow{padding:22px 0;border-top:1px solid var(--border)}
+.adminScope,.boundDomain{font-size:13px;font-weight:500;color:var(--body);overflow-wrap:anywhere;gap:7px}
+.adminScope{width:23%}
+.adminScope svg,.boundDomain svg,.accessBar svg{flex:none;color:var(--accent)}
+.adminRow .actions{margin-left:12px}
+.adminRow .actions button,.accessBar button{min-height:36px;padding:8px 12px}
+.boundDomain{font-size:12px;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--wash);max-width:100%}
+.accessBar{background:var(--pale);padding:11px var(--pad);color:var(--accent);font-size:13px;gap:9px}
+.accessBar span{overflow-wrap:anywhere}
+.accessBar button{flex:none;margin-left:auto}
+.accessBar strong{font-size:13px}
+.adminList+.scope{margin-top:var(--gap)}
+@media(max-width:1150px){
+ .adminRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px}
+ .adminRow .pill{grid-row:1;grid-column:2;justify-self:end}
+ .adminScope{width:100%}
+ .adminRow .actions{justify-content:flex-end;margin:0}
+}
+@media(max-width:630px){
+ .accessOwner{flex-wrap:wrap;gap:12px}
+ .accessOwner .identity{flex:1 0 100%}
+ .adminRow{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0}
+ .adminRow .identity{flex:1 0 100%}
+ .adminScope{flex:1}
+ .adminRow .actions{width:100%;justify-content:space-between}
+ .adminRow:last-child{padding-bottom:0}
+ .accessBar{font-size:12px}
+ .accessBar button{padding-inline:8px;font-size:12px}
+ .accessBar strong{display:block;font-size:12px}
+ .accessBar svg{display:none}
+ .accessOwner>div small{font-size:11px}
+ .accessOwner>div{flex:auto}
+}
+.accessBar i{font-style:normal}
+@media(max-width:630px){.accessBar i{display:none}}

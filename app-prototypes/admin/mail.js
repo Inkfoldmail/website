@@ -8,7 +8,7 @@ const mailPages={
 // Mailbox and mail-flow screens share the selected hosted domain.
 let scopeId=0, mailFilter='', mailQuery='', autoHealth=false
 const inScope=item=>!scopeId||item.domain===scopeId
-const scopeSelect=()=>selectBox('scopeId',[[0,'All domains'],...domainChoices()],scopeId,'Hosted domain')
+const scopeSelect=()=>delegated?pinnedDomain():selectBox('scopeId',[[0,'All domains'],...domainChoices()],scopeId,'Hosted domain')
 const domainInUse=id=>data.users.some(u=>u.domain===id)||[...data.aliases,...data.queue,...data.quarantine].some(a=>a.domain===id)
 const scopedUsers=()=>data.users.filter(inScope)
 function mailSamples(){
@@ -34,6 +34,7 @@ function mailSamples(){
  }
 }
 function setScope(id){
+ if(delegated)return denyAccess()
  scopeId=+id
  if(scopeId)dnsId=scopeId
  filter=query=mailQuery=mailFilter='';page=1
@@ -92,6 +93,7 @@ const messageOps={
  discard:['Delete message','Deleted','Deleted from quarantine']
 }
 function handleMessage(action,id,confirmed=false){
+ if(!permitted(action,String(id)))return denyAccess()
  const collection=['release','discard'].includes(action)?'quarantine':'queue'
  const row=data[collection].find(r=>r.id===id)
  if(!row)return
@@ -127,32 +129,35 @@ function routing(){
  `<span class="routeLine">${tile(alias?'tag':'forward',alias?'purple':'blue')}<span><strong>${esc(routeFrom(r))}</strong><small>${alias?'Alias':r.copy?'Keep a local copy':'Forward only'}</small></span></span>
  ${icon('right',17)}<span><strong>${esc(routeTo(r))}</strong><small>${r.external?'External recipient':esc(userBy(r.target).name)}</small></span>
  ${pill(routeState(r),!routeReady(r)?'amber':r.paused?'gray':'green')}${icon('chevron-right',17)}`,'routeRow')).join('')||empty('No rules for this domain.')}</section>
- <section class="card panel scope">${tile('globe','blue')}<div><strong>${alias?'One server, separate addresses':'Safe forwarding'}</strong>
- <p>${alias?'Each domain has its own aliases. The same name can deliver to different people on different domains. Aliases do not need a separate login or storage quota.':'Rules become unavailable when a linked mailbox is suspended. Circular routes and duplicate sources are blocked. External recipients require approval.'}</p></div></section>`
+ <section class="card panel scope">${tile('globe','blue')}<div><strong>${delegated?'Local delivery only':alias?'One server, separate addresses':'Safe forwarding'}</strong>
+ <p>${delegated?'Only the super admin can manage external or cross-domain delivery.':alias?'Each domain has its own aliases. The same name can deliver to different people on different domains. Aliases do not need a separate login or storage quota.':'Rules become unavailable when a linked mailbox is suspended. Circular routes and duplicate sources are blocked. External recipients require approval.'}</p></div></section>`
 }
 function routeEditor(id){
  const alias=view==='aliases',r=data[view].find(x=>x.id===id)
  const domains=data.domains.filter(ready)
  const users=active().filter(u=>ready(domainBy(u.domain)))
- const sources=users.filter(u=>r||inScope(u))
+ const sources=users.filter(u=>(r||inScope(u))&&(!delegated||canManage(u)&&!delegated.lockedSources.has(u.id)))
  if(!r&&(!users.length||(!alias&&!sources.length)||(scopeId&&!ready(domainBy(scopeId)))))
-  return show('Setup required','<p>Choose a verified domain with an active mailbox before adding a rule.</p>'+link('go:domains','Review domains')+link('go:users','Review users'))
+  return show('Setup required','<p>Choose a verified domain with an active mailbox before adding a rule.</p>'+link(delegated?'go:dns':'go:domains','Review DNS')+link('go:users','Review users'))
  const choices=list=>list.map(u=>[u.id,mailAddress(u)])
  const domain=scopeId||domains.find(d=>d.primary)?.id||domains[0]?.id
  const name=alias?'alias':'forwarding'
  const fields=alias?field('Alias name','local',r?.local,'text','maxlength="64" placeholder="support" autocapitalize="none"')+
   pick('Hosted domain','domain',domains.map(d=>[d.id,d.name]),r?.domain||domain)+pick('Deliver to','target',choices(users),r?.target||users.find(u=>u.domain===domain)?.id):
   pick('From mailbox','source',choices(sources),r?.source)+
+  (delegated?pick('Forward to','destination',users.map(u=>[mailAddress(u),mailAddress(u)]),r?routeTo(r):undefined)+
+  `<label class="checkLine"><input type="checkbox" name="copy" ${r&&!r.copy?'':'checked'}>Keep a copy in this mailbox</label>`:
   field('Forward to','destination',r?routeTo(r):'','email','list="targets" placeholder="name@example.org" maxlength="254"')+
   `<datalist id="targets">${users.map(u=>`<option value="${esc(mailAddress(u))}"></option>`).join('')}</datalist>
   <label class="checkLine"><input type="checkbox" name="copy" ${r&&!r.copy?'':'checked'}>Keep a copy in this mailbox</label>
-  <label class="checkLine"><input type="checkbox" name="approve">I approve delivery outside this server</label><small>Only required for an external destination.</small>`
+  <label class="checkLine"><input type="checkbox" name="approve">I approve delivery outside this server</label><small>Only required for an external destination.</small>`)
  const edit=r?button('removeRoute:'+id,'Delete','danger'):''
  if(r&&!routeReady(r))return show('Rule unavailable','<p>Restore the linked mailbox or verify its domain to resume editing this rule.</p>'+edit)
  show((r?'Edit ':'Add ')+name,fields+(r?`<label class="checkLine"><input type="checkbox" name="enabled" ${r.paused?'':'checked'}>Rule enabled</label>`:''),
  'route:'+id,r?'Save changes':'Create '+name,edit)
 }
 function saveRoute(id,f){
+ if(!permitted('route',String(id),f))return denyAccess()
  const rows=data[view],old=rows.find(x=>x.id===id)
  let entry
  if(view==='aliases'){

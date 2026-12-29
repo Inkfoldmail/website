@@ -23,7 +23,7 @@ const primary=(act,text,key='plus')=>button(act,icon(key,17)+text,'primary')
 const link=(act,text)=>button(act,text+icon('chevron-right',15),'link')
 const pill=(text,tone='green',dot=true)=>`<span class="pill ${tone}">${dot?'<i></i>':''}${esc(text)}</span>`
 const tile=(key,tone)=>`<span class="tile ${tone}">${icon(key,20)}</span>`
-const titles={...mailPages,overview:['Overview','overview'],users:['Users','users-round'],domains:['Domains','globe'],dns:['DNS records','dns'],storage:['Storage','database'],security:['Security','shield-check'],log:['Activity log','list'],settings:['Settings','settings']}
+const titles={...mailPages,admins:['Administrators','shield-check'],overview:['Overview','overview'],users:['Users','users-round'],domains:['Domains','globe'],dns:['DNS records','dns'],storage:['Storage','database'],security:['Security','shield-check'],log:['Activity log','list'],settings:['Settings','settings']}
 const protocols={MX:'10 mail.inkfold.example.',SPF:'v=spf1 mx -all',DKIM:'v=DKIM1; k=rsa; p=DEMO_PUBLIC_KEY',DMARC:'v=DMARC1; p=quarantine'}
 function defaults(){
  const domains=['inkfold.example','northwind.example','papertrail.example'].map((name,i)=>({id:i+1,name,primary:i===0}))
@@ -33,18 +33,18 @@ function defaults(){
  })))
  const users=['Jamie Rivera','Hana Mori','Leo Bennett','Amara Brooks','Sofia Reyes','Ken Ito','Claire Wilson','David Park','Lucy Walsh','Miles Cole','Noah Ellis','Maya Chen','Nora Flores','Felix Novak','Eva Bell','Kai Tan','Ada Singh','Alex Reed','Min Park','Sam Kim','Jules Fox','Ivy Chen','Ava Rose','Theo Adams'].map((name,i)=>{
   const used=[14.6,23.4,8.2,7.4,12.8,5.1,9.7,14.2,3.9,7.3,5.3,6.8,15.4,2.4,2.1,10.8,5.9,7.6,10.5,8.2,5.4,6.4,0,0][i]
-  return {id:i+1,name,local:name.split(' ')[0].toLowerCase(),domain:i%4===2?2:1,role:i===0?'Owner':i===4?'Admin':'Member',state:i===22?'Suspended':i===23?'Invited':'Active',mfa:![2,7,22,23].includes(i),used,limit:25,avatar:[9,0,1,2,3,8,5,11,10,7,6][i],last:['Now','8 min ago','21 min ago','1 hr ago','3 hr ago','Yesterday'][i%6]}
+  return {id:i+1,name,local:name.split(' ')[0].toLowerCase(),domain:i%4===2?2:1,role:i===0?'Owner':(i===4||i===6)?'Admin':'Member',state:i===22?'Suspended':i===23?'Invited':'Active',mfa:![2,7,22,23].includes(i),used,limit:25,avatar:[9,0,1,2,3,8,5,11,10,7,6][i],last:['Now','8 min ago','21 min ago','1 hr ago','3 hr ago','Yesterday'][i%6]}
  })
  return {...mailSamples(),users,domains,records,host:'mail.inkfold.example',capacity:400,trash:16.8,backup:34.2,retention:30,limit:25,threshold:90,
   policies:{mfa:false,tls:true,spam:true,alerts:true,invite:true},
   sessions:[{id:1,user:1,name:'Chrome on macOS',time:'This device'},{id:2,user:5,name:'Safari on iPhone',time:'12 min ago'},{id:3,user:1,name:'Firefox on Linux',time:'Yesterday'}],
   log:[
-   ['User added','Theo Adams was invited to inkfold.example','users','4 min ago'],
-   ['Domain verified','northwind.example passed all DNS checks','domains','28 min ago'],
+   ['User added','Theo Adams was invited to inkfold.example','users','4 min ago',1],
+   ['Domain verified','northwind.example passed all DNS checks','domains','28 min ago',2],
    ['Backup completed','Mailbox snapshot saved · 34.2 GB','storage','1 hr ago'],
    ['Security updated','Spam filtering was enabled','security','2 hr ago'],
-   ['Quota updated','Hana Mori’s mailbox limit changed to 25 GB','storage','Yesterday'],
-   ['DNS record edited','DMARC policy changed for papertrail.example','dns','Yesterday']
+   ['Quota updated','Hana Mori’s mailbox limit changed to 25 GB','storage','Yesterday',1],
+   ['DNS record edited','DMARC policy changed for papertrail.example','dns','Yesterday',3]
   ],serial:100}
 }
 let data=defaults(),view=Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'overview'
@@ -64,41 +64,47 @@ const overQuota=u=>u.used/u.limit*100>=data.threshold
 const ready=d=>Object.keys(protocols).every(k=>recordsFor(d.id).some(r=>r.protocol===k&&r.ok))
 const pending=()=>data.domains.filter(d=>!ready(d))
 const face=(u,size=36)=>u.avatar!==undefined?`<img src="${art('p'+u.avatar+'.webp')}" class="avatar" width="${size}" height="${size}" alt="">`:`<span class="avatar initials" style="--size:${size}px">${esc(u.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`
-function logEvent(title,note,section){data.log.unshift([title,note,section,'Just now'])}
+function logEvent(title,note,section,domain){
+ const actor=delegated?mailAddress(currentAdmin()):'Super admin'
+ data.log.unshift([title,actor+' · '+note,section,'Just now',delegated?.domain||domain])
+}
 function attention(){
  const tasks=[]
  for(const d of pending())tasks.push(['Review DNS records',d.name,'dns:'+d.id,'globe','amber'])
  for(const u of data.users.filter(overQuota))tasks.push(['Mailbox near quota',u.name+' · '+Math.round(u.used/u.limit*100)+'% used','user:'+u.id,'database','pink'])
  if(mfaMissing().length)tasks.push(['Two-step verification',mfaMissing().length+' active users without 2FA','missing','shield-check','purple'])
- if(!data.policies.tls)tasks.push(['Review TLS policy','Encryption is optional','go:security','lock-keyhole','amber'])
+ if(!delegated&&!data.policies.tls)tasks.push(['Review TLS policy','Encryption is optional','go:security','lock-keyhole','amber'])
  return tasks
 }
 function nav(){
  const counts={dns:pending().length,queue:data.queue.filter(inScope).length,quarantine:data.quarantine.filter(inScope).length}
- const row=k=>button('go:'+k,icon(titles[k][1],19)+ (k==='quarantine'?'Quarantine':titles[k][0])+(counts[k]?`<b>${counts[k]}</b>`:''),'navRow '+(view===k?'selected':''))
+ const row=k=>!allowedPage(k)?'':button('go:'+k,icon(titles[k][1],19)+ (k==='quarantine'?'Quarantine':titles[k][0])+(counts[k]?`<b>${counts[k]}</b>`:''),'navRow '+(view===k?'selected':''))
  return `<aside class="sidebar ${menu?'open':''}" aria-label="Administration">
  <div class="wordmark"><img src="${art('mark.svg')}" alt="">Inkfoldmail ${tool('menu','x','Close navigation')}</div>
- ${button('server',icon('server')+`<span><strong>${esc(data.host)}</strong><small><i class="dot"></i>Server online</small></span>`+icon('chevrons-up-down',15),'host')}
- <nav aria-label="Main"><h3>Workspace</h3>${['overview','users','domains','dns','aliases','forwarding'].map(row).join('')}<h3>Mail flow</h3>${['queue','delivery','quarantine'].map(row).join('')}<h3>System</h3>${['health','storage','security','log','settings'].map(row).join('')}</nav>
- ${button('profile',face(userBy(1),35)+'<span><strong>Jamie Rivera</strong><small>Server owner</small></span>'+icon('ellipsis',17),'profile')}
+ ${delegated?button('profile',icon('globe')+`<span><strong>${esc(currentDomain().name)}</strong><small>Domain workspace</small></span>`,'host'):button('server',icon('server')+`<span><strong>${esc(data.host)}</strong><small><i class="dot"></i>Server online</small></span>`+icon('chevrons-up-down',15),'host')}
+ <nav aria-label="Main"><h3>Workspace</h3>${['overview','admins','users','domains','dns','aliases','forwarding'].map(row).join('')}<h3>Mail flow</h3>${['queue','delivery','quarantine'].map(row).join('')}<h3>${delegated?'History':'System'}</h3>${['health','storage','security','log','settings'].map(row).join('')}</nav>
+ ${button('profile',face(currentAdmin(),35)+`<span><strong>${esc(currentAdmin().name)}</strong><small>${roleLabel()}</small></span>`+icon('ellipsis',17),'profile')}
  </aside>${menu?button('menu','','scrim','Close sidebar'):''}`
 }
 matchMedia('(max-width:1050px)').addEventListener('change',()=>{if(menu){menu=false;render()}})
 function render(){
+ if(!allowedPage(view))view='overview'
+ if(delegated)scopeId=dnsId=delegated.domain
  document.documentElement.classList.toggle('dark',dark)
  document.title=titles[view][0]+' · Inkfoldmail Admin'
  $('#shell').innerHTML=nav()+`<div class="main">
- <header>${tool('menu','menu','Open navigation')}<span class="crumb">Admin console ${icon('chevron-right',15)}<strong>${titles[view][0]}</strong></span>
+ <header>${tool('menu','menu','Open navigation')}<span class="crumb">${roleLabel()} ${icon('chevron-right',15)}<strong>${titles[view][0]}</strong></span>
  ${button('search',icon('search',17)+'<span>Search console</span><kbd>/</kbd>','search','Search console')}
  ${button('about','Demo','demo') }${tool('theme',dark?'sun':'moon',dark?'Light mode':'Dark mode')}
  ${button('attention',icon('bell',20)+(data.policies.alerts&&attention().length?'<i></i>':''),'tool bell','Notifications')}</header>
- <main id="content">${({overview,users,domains,dns,storage,security,log:activity,settings,health,queue:messagePage,delivery:messagePage,quarantine:messagePage,aliases:routing,forwarding:routing})[view]()}</main></div>`
+ ${workspaceBanner()}<main id="content">${({overview,admins:administrators,users,domains,dns,storage,security,log:activity,settings,health,queue:messagePage,delivery:messagePage,quarantine:messagePage,aliases:routing,forwarding:routing})[view]()}</main></div>`
  $('.main').inert=menu
  $('#shell').querySelector('.selected')?.setAttribute('aria-current','page')
  const navPane=$('nav'),selected=$('.navRow.selected')
  if(selected&&navPane.clientHeight&&selected.offsetTop+selected.offsetHeight>navPane.clientHeight)navPane.scrollTop=selected.offsetTop-navPane.clientHeight/2
 }
 function navigate(next){
+ if(!allowedPage(next))return denyAccess()
  menu=false;mailFilter=mailQuery='';view=next;page=1;filter='';query='';logFilter='';sort='name'
  try{history.pushState(null,'','#'+view)}catch{}
  render();window.scrollTo(0,0)
@@ -156,6 +162,7 @@ function taskList(max=100){
  return attention().slice(0,max).map(([title,note,act,key,tone])=>button(act,tile(key,tone)+`<span><strong>${esc(title)}</strong><small>${esc(note)}</small></span>`+icon('chevron-right',17),'task')).join('')||empty('All caught up')
 }
 function overview(){
+ if(delegated)return domainSummary()
  const n=active().length,verified=data.domains.filter(ready).length
  return heading('Server overview','Wednesday, April 8, 2026',primary('newUser','Add user'))+
  `<div class="metrics">${metric('Users',data.users.length,`${n} active · ${data.users.filter(u=>u.state==='Invited').length} invited`,'users-round','purple','go:users')}
@@ -189,7 +196,7 @@ function userTable(){
  page=Math.min(count,page)
  const start=(page-1)*9
  return table(['User','Role','Status','Storage','2FA','Last seen',''],rows.slice(start,start+9).map(u=>cells(
-  button('user:'+u.id,identity(u),'idBtn'),u.role,statePill(u),
+  button('user:'+u.id,identity(u),'idBtn'),roleName(u),statePill(u),
   `<small>${money(u.used)} / ${u.limit} GB</small>${progress(u.used,u.limit,overQuota(u))}`,
   u.mfa?pill('On','green',false):pill('Off','gray',false),u.last,tool('user:'+u.id,'ellipsis','Manage '+u.name)
  )))+`<footer><small>${rows.length?start+1:0}–${Math.min(start+9,rows.length)} of ${rows.length} users</small><div class="actions">${page>1?tool('prev','chevron-left','Previous page'):''}${page} / ${count}${page<count?tool('next','chevron-right','Next page'):''}</div></footer>`
@@ -211,7 +218,7 @@ function domains(){
 function dns(){
  const domain=domainBy(dnsId),records=recordsFor(dnsId)
  return heading('DNS records','Preview records for your DNS provider. No live changes are made.',primary('newRecord','Add record'))+
- `<div class="controls bare">${selectBox('zone',domainChoices(),dnsId,'Domain')}${button('check',icon('refresh-cw',16)+'Check records','secondary')}</div>
+ `<div class="controls bare">${delegated?pinnedDomain():selectBox('zone',domainChoices(),dnsId,'Domain')}${button('check',icon('refresh-cw',16)+'Check records','secondary')}</div>
  <div class="protocols">${Object.keys(protocols).map(k=>{
   const rec=records.find(r=>r.protocol===k),valid=rec?.ok
   return button(rec?'record:'+rec.id:'required:'+k,`<strong>${k}</strong>${pill(valid?'Pass':rec?'Review':'Missing',valid?'green':'amber')}`,'card protocol')
@@ -254,7 +261,7 @@ function security(){
 }
 function activity(){
  const list=data.log.filter(e=>!logFilter||e[2]===logFilter)
- return heading('Activity log','Changes made in this session and sample server events.',button('exportLog',icon('download',17)+'Export CSV','secondary'))+`<section class="card panel">${cardHead('Server events',selectBox('logFilter',[['','All categories'],...['users','domains','dns','security','storage','settings','queue','quarantine','aliases','forwarding'].map(k=>[k,titles[k][0]])],logFilter,'Filter events'))}${eventsList(list)}</section>`
+ return heading('Activity log',delegated?'Events for '+esc(currentDomain().name):'Changes made in this session and sample server events.',button('exportLog',icon('download',17)+'Export CSV','secondary'))+`<section class="card panel">${cardHead(delegated?'Domain events':'Server events',selectBox('logFilter',[['','All categories'],...(delegated?['users','dns','queue','quarantine','aliases','forwarding']:['admins','users','domains','dns','security','storage','settings','queue','quarantine','aliases','forwarding']).map(k=>[k,titles[k][0]])],logFilter,'Filter events'))}${eventsList(list)}</section>`
 }
 function settings(){
  return heading('Settings','Configure this demo server and console.')+`<section class="card panel">${cardHead('Server settings')}
@@ -281,8 +288,8 @@ function toast(message){
  clearTimeout(toastTimer);$('#toast').textContent=message
  toastTimer=setTimeout(()=>$('#toast').textContent='',2900)
 }
-function done(title,note,section){
- closePanel();logEvent(title,note,section);render();toast(title)
+function done(title,note,section,domain){
+ closePanel();logEvent(title,note,section,domain);render();toast(title)
 }
 function error(text){
  $('#error').textContent=text;$('#error').scrollIntoView({block:'nearest'})
@@ -292,10 +299,11 @@ function confirmEdit(title,description,action,cta,danger=true){
 }
 function userEditor(id){
  const u=userBy(id),owner=u?.role==='Owner'
+ if(delegated&&u&&!canManage(u))return show(roleName(u),identity(u)+'<p>Only the super admin can change this account.</p>')
  const available=data.domains.filter(d=>ready(d)||d.id===u?.domain)
- if(!available.length)return show('No verified domains','<p>Verify a domain before adding a user.</p>'+link('go:domains','Review domains'))
+ if(!available.length)return show('No verified domains','<p>Verify a domain before adding a user.</p>'+link(delegated?'go:dns':'go:domains','Review DNS'))
  const current=u?.domain||available.find(d=>d.id===scopeId)?.id||available.find(d=>d.primary)?.id||available[0].id
- const role=owner?'<small>Server owner · Role and mailbox address are protected.</small>':pick('Role','role',[['Member','Member'],['Admin','Admin']],u?.role)
+ const role=delegated?'<small>Member · Only the super admin can assign roles.</small>':owner?'<small>Super admin · Role and mailbox address are protected.</small>':pick('Role','role',[['Member','Member'],['Admin','Domain admin']],u?.role)
  const action=u&&!owner?button('status:'+id,u.state==='Suspended'?'Restore':u.state==='Invited'?'Cancel invite':'Suspend',u.state==='Suspended'?'secondary':'danger'):''
  show(u?'Manage user':'Add user',
  (u?`<div class="box">${identity(u)}${statePill(u)}</div>`: '<p>Invite a user to a verified mail domain. This creates a demo invitation only.</p>')+
@@ -327,14 +335,14 @@ function checkZone(){
 function searchResults(s){
  const q=s.toLowerCase().trim()
  const matches=[
- ...Object.entries(titles).map(([key,[title,ic]])=>[title,'Section',ic,'go:'+key]),
+ ...Object.entries(titles).filter(([k])=>allowedPage(k)).map(([key,[title,ic]])=>[title,'Section',ic,'go:'+key]),
  ...data.users.map(u=>[u.name,mailAddress(u),'user-round','user:'+u.id]),
  ...data.domains.map(d=>[d.name,'DNS records','globe','dns:'+d.id])
  ].filter(([a,b])=>(a+' '+b).toLowerCase().includes(q))
  return matches.slice(0,9).map(([label,note,key,action])=>button(action,icon(key)+`<span><strong>${esc(label)}</strong><small>${esc(note)}</small></span>`,'task')).join('')||empty('No matching users or domains')
 }
 function exportCSV(kind){
- const rows=kind==='exportUsers'?[['Name','Address','Role','Status','Used GB','Limit GB','2FA'],...scopedUsers().map(u=>[u.name,mailAddress(u),u.role,u.state,u.used,u.limit,u.mfa])]:[['Action','Description','Category','Time'],...data.log.filter(e=>!logFilter||e[2]===logFilter)]
+ const rows=kind==='exportUsers'?[['Name','Address','Role','Status','Used GB','Limit GB','2FA'],...scopedUsers().map(u=>[u.name,mailAddress(u),roleName(u),u.state,u.used,u.limit,u.mfa])]:[['Action','Description','Category','Time'],...data.log.filter(e=>!logFilter||e[2]===logFilter)]
  saveCSV(rows)
 }
 function saveCSV(rows){
@@ -345,7 +353,12 @@ function saveCSV(rows){
 }
 function act(command){
  const [key,val]=command.split(':'),u=userBy(val),d=domainBy(val),id=+val
+ if(!permitted(key,val))return denyAccess()
  switch(key){
+ case 'grant':return grantEditor()
+ case 'unassign':return confirmEdit('Revoke domain access?',mailAddress(u)+' will become a member. Their admin sessions will end. Their mailbox will remain intact.',command,'Revoke access')
+ case 'preview':return switchWorkspace(id)
+ case 'exitPreview':return switchWorkspace(0)
  case 'domainUsers':scopeId=dnsId=id;closePanel();return navigate('users')
  case 'allQueues':scopeId=0;closePanel();return navigate('queue')
  case 'autoHealth':configureHealth(!autoHealth);return render()
@@ -363,15 +376,15 @@ function act(command){
  case 'menu':menu=!menu;render();$(menu?'.wordmark .tool':'header .tool').focus();return
  case 'theme':dark=!dark;render();return
  case 'close':return closePanel()
- case 'about':return show('About this console',`<p>Inkfoldmail · Self-hosted server administration</p><p>This prototype uses fictional data. All changes last until the page reloads. No real server, DNS zone or user account is contacted.</p>${link('go:settings','Console settings')}`)
+ case 'about':return show('About this console',`<p>Inkfoldmail · Self-hosted server administration</p><p>This prototype uses fictional data. All changes last until the page reloads. No real server, DNS zone or user account is contacted.</p>${delegated?'':link('go:settings','Console settings')}`)
  case 'server':return show('Server status',`<div class="box">${tile('server','purple')}<strong>${esc(data.host)}</strong>${pill('Online')}</div>${['IMAP · 993','SMTP · 587','HTTPS · 443','Background jobs'].map((k,i)=>settingRow(k,'Demo service',serviceState([1,0,3,5][i]))).join('')}${link('go:health','View server health')}${link('go:settings','Server settings')}`)
- case 'profile':return show('Administrator',identity(userBy(1))+link('user:1','Mailbox settings')+link('go:security','Manage sessions')+link('go:settings','Console settings'))
+ case 'profile':return delegated?show('Domain admin',identity(currentAdmin())+'<p>Manage members, mail flow, DNS and local routes for this domain only.</p>'+pinnedDomain()):show('Super admin',identity(userBy(1))+link('go:admins','Manage administrators')+link('user:1','Mailbox settings')+link('go:security','Manage sessions')+link('go:settings','Console settings'))
  case 'attention':return show('Needs attention',taskList())
  case 'period':return show('Mail traffic',Object.entries(periodLabels).map(([k,v])=>button('range:'+k,v+(range===k?icon('check',16):''),'task')).join(''))
  case 'range':range=val;closePanel();render();return
  case 'search':show('Search console',`<input type="search" id="lookup" placeholder="Users, domains or sections" aria-label="Search console"><div id="results">${searchResults('')}</div>`);$('#lookup').focus();return
  case 'go':closePanel();return navigate(val)
- case 'missing':scopeId=0;closePanel();navigate('users');filter='2fa';render();return
+ case 'missing':scopeId=delegated?.domain||0;closePanel();navigate('users');filter='2fa';render();return
  case 'dns':scopeId=dnsId=id;closePanel();return navigate('dns')
  case 'next':case 'prev':page+=key==='prev'?-1:1;render();return
  case 'exportLog':case 'exportUsers':return exportCSV(key)
@@ -412,8 +425,11 @@ const validHost=s=>s.includes('.')&&s.split('.').every(k=>/^[a-z0-9](?:[a-z0-9-]
 const validLocal=s=>/^[a-z0-9][a-z0-9._+-]{0,63}$/.test(s)&&!s.endsWith('.')&&!s.includes('..')
 function submit(form){
  const f=Object.fromEntries(new FormData(form)),[key,val]=form.dataset.form.split(':'),id=+val
+ if(!permitted(key,val,f))return denyAccess()
  const u=userBy(id),d=domainBy(id)
  switch(key){
+ case 'grant':return changeAdmin(userBy(f.member),true,f.grantDomain)
+ case 'unassign':return changeAdmin(u,false)
  case 'route':return saveRoute(id,f)
  case 'removeRoute':{
   const r=data[view].find(x=>x.id===id)
@@ -427,14 +443,20 @@ function submit(form){
   if(data.aliases.some(a=>a.local===local&&a.domain===domain))return error('This address is used by an alias.')
   if(data.users.some(row=>row.id!==id&&row.local===local&&row.domain===domain))return error('This address is already in use.')
   if(+f.limit<(u?.used||0))return error('The limit must cover the current mailbox usage.')
-  const values={name,local,domain,role:owner?'Owner':f.role,limit:+f.limit}
+  const role=owner?'Owner':delegated?'Member':f.role
+  if(!owner&&!['Admin','Member'].includes(role))return error('Choose a valid role.')
+  if(!domainBy(domain)||(!ready(domainBy(domain))&&u?.domain!==domain))return error('Select a verified domain.')
+  if(u?.role==='Admin'&&u.domain!==domain)return error('Revoke the admin role before moving this mailbox.')
+  if(!Number.isInteger(+f.limit)||+f.limit<1||+f.limit>data.capacity)return error('Enter a valid quota.')
+  const values={name,local,domain,role,limit:+f.limit}
+  const roleChanged=u&&u.role!==role
   if(u){
    if(u.role==='Admin'&&values.role!=='Admin')data.sessions=data.sessions.filter(s=>s.user!==id)
    Object.assign(u,values)
   }
   else{data.users.unshift({...values,id:data.serial++,used:0,state:'Invited',last:'Never',mfa:false});filter=query='';page=1;sort='name'}
   if(scopeId)scopeId=dnsId=domain
-  return done(u?'User updated':'User invited',mailAddress(values),'users')
+  return done(roleChanged?(role==='Admin'?'Domain admin assigned':'Domain admin revoked'):u?'User updated':'User invited',mailAddress(values),roleChanged?'admins':'users',domain)
  }
  case 'status':
   if(!u||u.role==='Owner')return
@@ -496,12 +518,16 @@ document.addEventListener('input',({target:t})=>{
  if(t.id==='lookup')$('#results').innerHTML=searchResults(t.value)
 })
 document.addEventListener('change',({target:t})=>{
+ if(!delegated&&t.name==='grantDomain'){
+  dialog.querySelector('[name=member]').innerHTML=options(grantChoices(t.value))
+  return
+ }
  if(!t.id)return
  switch(t.id){
  case 'filter':filter=t.value;page=1;break
  case 'sort':sort=t.value;page=1;break
  case 'range':range=t.value;break
- case 'zone':scopeId=dnsId=+t.value;break
+ case 'zone':if(delegated)return denyAccess();scopeId=dnsId=+t.value;break
  case 'scopeId':return setScope(t.value)
  case 'mailFilter':mailFilter=t.value;break
  case 'logFilter':logFilter=t.value;break
@@ -513,4 +539,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&menu&&!dialog.open){menu=false;render()}
  if(e.key==='/'&&!menu&&!dialog.open&&!e.target.matches('input,select,textarea')){e.preventDefault();act('search')}
 })
+// The domain-only offline build uses a fixed sample identity.
+const demoAdminId=0
+if(demoAdminId&&!enterDomain(demoAdminId,false))throw Error('Invalid demo administrator')
 render()

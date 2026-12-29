@@ -21,7 +21,25 @@ Each domain has its own mailboxes, addresses, aliases and DNS checks. When sendi
 
 In a live setup, configure both domains as accepted domains on the server. Their MX records can point to the same public mail hostname. Publish the correct SPF, DKIM and DMARC records in each domain’s DNS zone using your mail server’s actual configuration. The dashboard’s example DKIM value is a placeholder.
 
-This prototype models one owner with access to the whole server. The domain filter helps organize a shared installation. It does not enforce access restrictions. Independent domain administrators would need server-side permissions on every request. Disk space, health readings, security policies and the activity log cover the entire server.
+## Administrator roles
+
+Open **Administrators** as Jamie Rivera, the sample super admin. Select **Assign admin**, choose a verified domain, then choose an active member. Each domain admin is tied to the domain of their mailbox. More than one admin can manage the same domain. Revoke access before moving an administrator to a different domain. Revoking access ends the sample admin sessions and preserves the mailbox.
+
+| Capability | Super admin | Domain admin |
+| --- | --- | --- |
+| Manage ordinary members and mailbox limits | All domains | Assigned domain |
+| Manage DNS, queues, quarantine and delivery logs | All domains | Assigned domain |
+| Search, review activity and export CSVs | Server-wide | Scoped records only |
+| Local aliases and forwarding | All domains | Same-domain delivery only |
+| Manage cross-domain and external routes | Yes | No |
+| Assign roles, edit privileged accounts and manage domains | Yes | No |
+| Change server policies, inspect sessions, monitor health or manage backups | Yes | No |
+
+Try **Preview** beside Sofia Reyes for `inkfold.example` or Claire Wilson for `northwind.example`. The preview uses the selected domain’s users, routing rules, DNS, message events and activity. Select **Exit preview** to return to the administrator list. Preview edits carry back to the shared demo in this tab. The standalone `Inkfoldmail-domain-admin.html` build opens Claire’s workspace directly and has no return to the super admin. This build contains only Northwind’s sample records. The public MX value references the shared server hostname.
+
+**Production boundary.** This is an offline interaction prototype containing fictional fixtures. Browser-side checks demonstrate the intended permissions. They cannot secure real tenant data. A live implementation must authenticate each user, resolve their role and domain on the server, authorize every resource and export, filter responses before sending them to the browser and invalidate revoked sessions. Do not deploy these HTML files as an access control system.
+
+![Domain administrator workspace](screenshots/desktop-dark-northwind.jpg)
 
 ## Mail operations
 
@@ -43,10 +61,17 @@ This prototype models one owner with access to the whole server. The domain filt
 
 ## Screenshot review
 
-Open [screenshots/index.html](screenshots/index.html) locally to compare 37 screens and dialogs across two sizes and two themes, with zoom and individual downloads. The 148 JPEGs include full scrolling pages and viewport-sized dialogs. Captures pause CSS motion for consistency. The console uses the same Ori envelope mark as the website.
+Open [screenshots/index.html](screenshots/index.html) locally to compare 48 screens and dialogs across two sizes and two themes, with zoom and individual downloads. The 192 JPEGs include full scrolling pages and viewport-sized dialogs. Captures pause CSS motion for consistency. The console uses the same Ori envelope mark as the website.
 
 | Area | Desktop light | Desktop dark | Mobile light | Mobile dark |
 | --- | --- | --- | --- | --- |
+| Administrators | [View](screenshots/desktop-light-admins.jpg) | [View](screenshots/desktop-dark-admins.jpg) | [View](screenshots/mobile-light-admins.jpg) | [View](screenshots/mobile-dark-admins.jpg) |
+| Assign domain admin | [View](screenshots/desktop-light-grant.jpg) | [View](screenshots/desktop-dark-grant.jpg) | [View](screenshots/mobile-light-grant.jpg) | [View](screenshots/mobile-dark-grant.jpg) |
+| Revoke access | [View](screenshots/desktop-light-revoke-role.jpg) | [View](screenshots/desktop-dark-revoke-role.jpg) | [View](screenshots/mobile-light-revoke-role.jpg) | [View](screenshots/mobile-dark-revoke-role.jpg) |
+| Northwind admin | [View](screenshots/desktop-light-northwind.jpg) | [View](screenshots/desktop-dark-northwind.jpg) | [View](screenshots/mobile-light-northwind.jpg) | [View](screenshots/mobile-dark-northwind.jpg) |
+| Inkfold admin | [View](screenshots/desktop-light-inkfold.jpg) | [View](screenshots/desktop-dark-inkfold.jpg) | [View](screenshots/mobile-light-inkfold.jpg) | [View](screenshots/mobile-dark-inkfold.jpg) |
+| Scoped users | [View](screenshots/desktop-light-local-users.jpg) | [View](screenshots/desktop-dark-local-users.jpg) | [View](screenshots/mobile-light-local-users.jpg) | [View](screenshots/mobile-dark-local-users.jpg) |
+| Scoped activity | [View](screenshots/desktop-light-local-log.jpg) | [View](screenshots/desktop-dark-local-log.jpg) | [View](screenshots/mobile-light-local-log.jpg) | [View](screenshots/mobile-dark-local-log.jpg) |
 | Overview | [View](screenshots/desktop-light-overview.jpg) | [View](screenshots/desktop-dark-overview.jpg) | [View](screenshots/mobile-light-overview.jpg) | [View](screenshots/mobile-dark-overview.jpg) |
 | Users | [View](screenshots/desktop-light-users.jpg) | [View](screenshots/desktop-dark-users.jpg) | [View](screenshots/mobile-light-users.jpg) | [View](screenshots/mobile-dark-users.jpg) |
 | Domains | [View](screenshots/desktop-light-domains.jpg) | [View](screenshots/desktop-dark-domains.jpg) | [View](screenshots/mobile-light-domains.jpg) | [View](screenshots/mobile-dark-domains.jpg) |
@@ -71,9 +96,10 @@ Run from this directory using Python 3.10 or later. The tests serve local files 
 python -m pip install "playwright>=1.45"
 python -m playwright install chromium
 python tests/smoke.py
+python tests/roles.py
 python tests/layout.py
 python tests/capture.py
 python tests/bundle.py /tmp/inkfoldmail-review
 ```
 
-The smoke test exercises the workflows at 320, 390 and 1440 pixels in each theme. The layout test checks for horizontal overflow and chart label collisions at eight widths from 320 to 1440 pixels. The bundle command writes two standalone HTML files and a ZIP with the source, shared assets, licenses, tests and gallery. The marketing site lives outside this folder.
+The smoke test exercises the workflows at 320, 390 and 1440 pixels in each theme. The layout test checks for horizontal overflow and chart label collisions at eight widths from 320 to 1440 pixels. The role tests cover assignment, revocation, profile previews, scoped exports, manipulated form values, restricted navigation and cross-domain edits on desktop and mobile in both themes. The bundle command writes three standalone HTML files and a ZIP with the source, shared assets, licenses, tests and gallery. The marketing site lives outside this folder.

@@ -2,6 +2,17 @@
 from browser import base, chromium, open_demo, sync_playwright
 import json
 screens={
+    'admins':('Super admin · Administrators','admins'),
+    'grant':('Assign a domain admin','admins','grant'),
+    'revoke-role':('Revoke domain access','admins','unassign:7'),
+    'northwind':('Domain admin · Northwind','admins','preview:7'),
+    'inkfold':('Domain admin · Inkfold','admins','preview:5'),
+    'local-users':('Domain admin · Users','admins','preview:7','go:users'),
+    'local-invite':('Domain admin · Invitation','admins','preview:7','go:users','newUser'),
+    'local-dns':('Domain admin · DNS','admins','preview:7','go:dns'),
+    'local-routing':('Domain admin · Forwarding','admins','preview:7','go:forwarding','route:62'),
+    'local-queue':('Domain admin · Queue','admins','preview:7','go:queue'),
+    'local-log':('Domain admin · Activity','admins','preview:7','go:log'),
     'overview':('Server overview','overview'),
     'users':('Users','users'),
     'invite':('Invite a user','users','newUser'),
@@ -47,14 +58,14 @@ def prepare(p):
 def display(p,screen,dark):
     name,section,*commands=screens[screen]
     return p.evaluate("""async ([section,night,commands,scoped])=>{
-      closePanel();clearTimeout(toastTimer);$('#toast').textContent='';data=defaults()
+      closePanel();clearTimeout(toastTimer);$('#toast').textContent='';delegated=null;data=defaults()
       view=section;dark=night;scopeId=scoped?2:0;dnsId=scopeId||3;autoHealth=false;mailFilter=mailQuery='';menu=false;page=1;filter=query=logFilter='';sort='name';range='7'
       render();window.scrollTo(0,0)
       for(const a of commands)act(a)
       clearTimeout(toastTimer);$('#toast').textContent=''
       await Promise.all(Array.from(document.images,im=>im.decode()))
       await document.fonts.ready
-      const issues=[...document.querySelectorAll('html, .card,.metric,.task,.modalBody,.domainRow,dialog,.controls,.heading,.setting,.parts,footer,.navRow,.box,.cardHead,.quota,.protocol,.legend,.routeRow,.flowRow,.flowMetrics button,.monitorLine,.checkLine,.spark')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2)
+      const issues=[...document.querySelectorAll('html, .card,.metric,.task,.modalBody,.domainRow,dialog,.controls,.heading,.setting,.parts,footer,.navRow,.box,.cardHead,.quota,.protocol,.legend,.routeRow,.flowRow,.flowMetrics button,.monitorLine,.adminRow,.accessBar,.accessOwner,.boundDomain,.checkLine,.spark')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2)
       // Endpoint labels center on the first and last data points in the chart padding.
       const xs=[...document.querySelectorAll('.axis span')].map(el=>el.getBoundingClientRect()).filter(r=>r.width)
       if(xs.some((r,i)=>i && xs[i-1].right>r.left))issues.push($('.axis'))
@@ -75,7 +86,7 @@ def capture():
                     key=f'{device}-{theme}-{screen}'
                     files[key]=key+'.jpg'
                     p.wait_for_timeout(35)
-                    p.screenshot(path=dest/files[key],type='jpeg',quality=92,full_page=len(screens[screen])==2)
+                    p.screenshot(path=dest/files[key],type='jpeg',quality=92,full_page=not p.evaluate('dialog.open'))
                     assert not p.errors,p.errors
                 print('Captured',device,theme,flush=True)
             p.close()
